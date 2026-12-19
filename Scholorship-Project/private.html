@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Scholarships - Corporate & Trust Grants | Schdent</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Common Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            schdent: {
+              orange: '#e59841',
+              'orange-hover': '#d4862f',
+              'orange-light': '#fef7ee',
+              purple: '#5444ca',
+              'purple-hover': '#4737b8',
+              'purple-light': '#f0edff',
+              'purple-soft': '#f7f6fe',
+              dark: '#1e2330',
+              muted: '#697488'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#fbfcff] text-slate-800 font-sans antialiased selection:bg-[#f0edff] selection:text-[#5444ca]">
+
+  <!-- Top Ambient Dot Grids -->
+  <div class="absolute top-8 left-4 w-28 h-28 dot-pattern opacity-60 pointer-events-none -z-10 hidden sm:block"></div>
+  <div class="absolute top-12 right-6 w-36 h-36 dot-pattern opacity-50 pointer-events-none -z-10 hidden md:block"></div>
+
+  <!-- ================= UNIVERSAL NAVIGATION BAR ================= -->
+  <header class="schdent-navbar sticky top-0 z-50 bg-[#fbfcff]/90 backdrop-blur-md border-b border-slate-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="schdent-logo flex items-center gap-2 group">
+        <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 group-hover:text-schdent-purple transition-colors">
+          Schdent
+        </span>
+        <span class="schdent-logo-dot w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="index.html" class="hover:text-schdent-purple transition-colors">Home</a>
+        <a href="index.html#participants" class="hover:text-schdent-purple transition-colors">Participants</a>
+        <a href="index.html#categories" class="text-schdent-purple font-bold transition-colors">Category</a>
+        <a href="index.html#checker-section" class="hover:text-schdent-purple transition-colors flex items-center gap-1.5">
+          <span>Eligibility Portal</span>
+          <span class="bg-schdent-orange-light text-schdent-orange text-[10px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+        </a>
+        <a href="index.html#about" class="hover:text-schdent-purple transition-colors">About Us</a>
+        <a href="index.html#contact" class="hover:text-schdent-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons (Dynamic Auth & Guest Mode) -->
+      <div id="headerAuthContainer" class="hidden md:flex items-center gap-3">
+        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full border border-slate-200/60 hidden sm:inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Guest
+        </span>
+        <button 
+          onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" 
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Login with Google</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn md:hidden text-slate-700 p-2" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer md:hidden">
+    <a href="index.html">Home</a>
+    <a href="index.html#participants">Participants</a>
+    <a href="index.html#categories" class="text-schdent-purple font-bold">Category</a>
+    <a href="index.html#checker-section">Eligibility Portal</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="pt-4 flex flex-col gap-2">
+      <button onclick="openAuthModal('login')" class="w-full text-center py-2.5 rounded-xl border border-slate-200 font-bold text-sm">Login</button>
+      <button onclick="openAuthModal('signup')" class="w-full text-center py-2.5 rounded-xl bg-schdent-orange text-white font-bold text-sm">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY HERO HEADER ================= -->
+  <section class="category-page-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#categories">Categories</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-800 font-bold">Private Scholarships</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <span class="category-tag-kicker">CATEGORY TRACK</span>
+          <h1 class="category-page-title text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900">
+            Private Scholarships
+          </h1>
+          <p class="category-page-subtitle text-base sm:text-lg text-slate-600 mt-2">
+            Explore philanthropic corporate social responsibility (CSR) initiatives, family endowments, and institutional trust scholarships designed to fund talented students across disciplines.
+          </p>
+
+          <!-- Quick Highlight Badges -->
+          <div class="flex flex-wrap gap-2.5 mt-5">
+            <span class="badge-tag badge-purple"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> Corporate CSR Programs</span>
+            <span class="badge-tag badge-orange"><i data-lucide="heart" class="w-3.5 h-3.5"></i> Philanthropic Endowments</span>
+            <span class="badge-tag badge-emerald"><i data-lucide="laptop" class="w-3.5 h-3.5"></i> Includes Laptop & Mentorship Grants</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center shadow-lg shadow-indigo-500/10 border-2 border-indigo-100">
+            <i data-lucide="building-2" class="w-12 h-12 stroke-[2]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="filter-search-toolbar">
+        <div class="filter-pills-row">
+          <button class="filter-pill-btn active" data-filter="all">All Private (<span id="activeResultsCount">5</span>)</button>
+          <button class="filter-pill-btn" data-filter="Corporate">Corporate CSR</button>
+          <button class="filter-pill-btn" data-filter="Trust">Trust & Foundation</button>
+          <button class="filter-pill-btn" data-filter="Merit">Merit-Cum-Means</button>
+        </div>
+
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <input 
+            type="text" 
+            id="scholarshipSearchInput" 
+            class="search-input-box" 
+            placeholder="Search private scholarships..." 
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SUB-TYPES OVERVIEW SECTION ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10 text-center max-w-2xl mx-auto">
+        <span class="section-kicker">TYPES OF PRIVATE FUNDING</span>
+        <h2 class="section-title">Corporate vs. Trust Scholarships</h2>
+        <p class="section-subtitle mx-auto">Understanding how private grants operate helps students select opportunities tailored to their academic background and family income.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Corporate Scholarships -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4">
+            <i data-lucide="briefcase" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-2">Corporate CSR Scholarships</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Funded directly by leading corporations (e.g. Tata, Reliance, Infosys, HDFC) as part of statutory corporate social responsibility mandates. Often prioritized for students from underprivileged backgrounds studying Engineering, Medicine, or Commerce.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Annual fee assistance ranging from ₹20,000 to ₹2,00,000</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Regular mentorship sessions with corporate leaders</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Internship and career coaching opportunities</li>
+          </ul>
+        </div>
+
+        <!-- Trust Scholarships -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-orange-light text-schdent-orange flex items-center justify-center mb-4">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-2">Philanthropic Trust Scholarships</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Established by philanthropic families, charitable trusts, and educational foundations. Designed to support students demonstrating exceptional perseverance despite financial limitations, single parentage, or geographical barriers.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Covers tuition, hostel charges, and textbook costs</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Renewable annually based on consistent GPA / pass marks</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Open across Sciences, Humanities, Arts, and Commerce</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ELIGIBILITY & DOCUMENTS GUIDE ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left: Eligibility Criteria -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="section-kicker">QUALIFICATION STANDARDS</span>
+            <h2 class="section-title">General Eligibility Criteria</h2>
+            <p class="section-subtitle">Private scholarship committees typically evaluate both academic performance and demonstrated financial need:</p>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-schdent-purple flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Academic Merit</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Minimum 60% to 75% aggregate marks in the preceding qualifying examination (Class 10th, 12th, or undergraduate semester exams).</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 text-schdent-orange flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Family Income Threshold</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Annual gross family income generally capped between ₹2.5 Lakhs and ₹6.0 Lakhs as certified by competent authority.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Recognized Institution Enrollment</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Enrolled full-time in recognized universities, polytechnics, or colleges (AICTE, UGC, or State Board affiliated).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Required Documents Checklist -->
+        <div class="lg:col-span-6 bg-white p-7 rounded-2xl border border-slate-200 shadow-card">
+          <span class="section-kicker">VERIFICATION CHECKLIST</span>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-4">Required Documents Checklist</h3>
+          <p class="text-xs text-slate-500 mb-5">Have clear scanned digital copies of the following documents ready before beginning your application:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Class 10th & 12th Marksheets</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Income Certificate (< 6 Lakhs)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">College Admission / Bonafide Proof</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Current Academic Year Fee Receipt</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Aadhaar Card / Government Photo ID</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Student Bank Account Passbook</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5 col-span-1 sm:col-span-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Crisis Certificate (for emergency hardship grants, if applicable)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= APPLICATION PROCESS STEPS ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="section-kicker">APPLICATION ROADMAP</span>
+        <h2 class="section-title">How To Apply In 4 Steps</h2>
+        <p class="section-subtitle mx-auto">Follow this systematic workflow to ensure your application passes screening smoothly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4 class="step-title">Select Grant Scheme</h4>
+          <p class="step-desc">Match your academic level, family income, and chosen stream against the specific private scheme parameters.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4 class="step-title">Upload Verifications</h4>
+          <p class="step-desc">Attach your official marksheets, income certificate, college fee slip, and bank details in PDF or JPG format.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4 class="step-title">Telephonic Interview</h4>
+          <p class="step-desc">Shortlisted candidates undergo a brief telephonic or video interview to confirm career intentions and financial context.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4 class="step-title">Direct Bank Transfer</h4>
+          <p class="step-desc">Upon approval, scholarship awards are disbursed directly to your bank account or paid directly to college tuition.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCHOLARSHIP LISTINGS ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="section-kicker">CURRENT OPPORTUNITIES</span>
+          <h2 class="section-title">Verified Private Scholarship Listings</h2>
+          <p class="section-subtitle">Click "Apply Now" on any scheme to initiate your application or review complete specifications.</p>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="scholarshipsListingContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Scheme 1: HDFC Badhte Kadam -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Corporate">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">Corporate CSR</span>
+              <span class="scholarship-amount-badge">₹30,000 to ₹1,00,000 / yr</span>
+            </div>
+
+            <h3 class="scholarship-title">HDFC Badhte Kadam Scholarship Program</h3>
+            <div class="scholarship-provider">Offered by: HDFC Bank Parivartan Trust</div>
+            <p class="scholarship-desc">
+              Supports high-achieving students from low-income families pursuing professional degree courses (General UG, Engineering, Medical, Law).
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 60% in previous exam</span></li>
+              <li><i data-lucide="check"></i> <span>Annual family income &le; ₹6,00,000</span></li>
+              <li><i data-lucide="check"></i> <span>Full tuition fee and book grant support</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Verified CSR Partner</span>
+            <button 
+              onclick="handleApplyNow('HDFC Badhte Kadam Scholarship Program', 'https://www.buddy4study.com/', 'HDFC Bank Parivartan')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 2: Tata Trust Merit Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Trust">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">Trust & Foundation</span>
+              <span class="scholarship-amount-badge">Up to ₹50,000 / yr</span>
+            </div>
+
+            <h3 class="scholarship-title">Tata Education & Development Trust Grant</h3>
+            <div class="scholarship-provider">Offered by: Sir Ratan Tata Trust</div>
+            <p class="scholarship-desc">
+              Assists meritorious undergraduates and postgraduates across India, with special incentives for female students in STEM disciplines.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 70% in Class 12th / Diploma</span></li>
+              <li><i data-lucide="check"></i> <span>Family income &le; ₹4,50,000 per year</span></li>
+              <li><i data-lucide="check"></i> <span>Direct bank disbursement post verification</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Philanthropic Trust</span>
+            <button 
+              onclick="handleApplyNow('Tata Education & Development Trust Grant', 'https://www.tatatrusts.org/', 'Sir Ratan Tata Trust')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 3: Reliance Foundation Undergraduate Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Corporate">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">Corporate CSR</span>
+              <span class="scholarship-amount-badge">Up to ₹2,00,000 Total</span>
+            </div>
+
+            <h3 class="scholarship-title">Reliance Foundation Undergraduate Scholarship</h3>
+            <div class="scholarship-provider">Offered by: Reliance Foundation</div>
+            <p class="scholarship-desc">
+              Merit-cum-means scholarship empowering 5,000 deserving first-year undergraduate scholars across all streams of study annually.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 60% marks in 12th Board</span></li>
+              <li><i data-lucide="check"></i> <span>Household income under ₹15 Lakhs (preference &lt; ₹2.5L)</span></li>
+              <li><i data-lucide="check"></i> <span>Aptitude test & academic evaluation</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Pan-India CSR</span>
+            <button 
+              onclick="handleApplyNow('Reliance Foundation Undergraduate Scholarship', 'https://www.scholarships.reliancefoundation.org/', 'Reliance Foundation')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 4: Sitaram Jindal Foundation Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Trust">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">Trust & Foundation</span>
+              <span class="scholarship-amount-badge">₹1,000 - ₹3,200 / month</span>
+            </div>
+
+            <h3 class="scholarship-title">Sitaram Jindal Foundation Educational Grant</h3>
+            <div class="scholarship-provider">Offered by: Sitaram Jindal Foundation</div>
+            <p class="scholarship-desc">
+              Provides monthly educational stipends for school, PUC, ITI, Diploma, Undergraduate, and Postgraduate courses.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 60% (Boys) | 55% (Girls) marks</span></li>
+              <li><i data-lucide="check"></i> <span>Family income &le; ₹2.5 Lakhs (employed) / ₹4.0L (others)</span></li>
+              <li><i data-lucide="check"></i> <span>Disbursed quarterly throughout course</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Charitable Trust</span>
+            <button 
+              onclick="handleApplyNow('Sitaram Jindal Foundation Educational Grant', 'https://www.sitaramjindalfoundation.org/', 'Sitaram Jindal Foundation')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 5: Aditya Birla Capital Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Merit">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">Merit-Cum-Means</span>
+              <span class="scholarship-amount-badge">Up to ₹60,000 / yr</span>
+            </div>
+
+            <h3 class="scholarship-title">Aditya Birla Capital Covid Crisis & Merit Scheme</h3>
+            <div class="scholarship-provider">Offered by: Aditya Birla Capital Foundation</div>
+            <p class="scholarship-desc">
+              Provides comprehensive fee funding to ensure education continuity for students experiencing financial stress or parental loss.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Enrolled in Class 9th through Undergraduate</span></li>
+              <li><i data-lucide="check"></i> <span>Annual family income &le; ₹6,00,000</span></li>
+              <li><i data-lucide="check"></i> <span>Covers tuition, books, exam fees</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Corporate Trust</span>
+            <button 
+              onclick="handleApplyNow('Aditya Birla Capital Covid Crisis & Merit Scheme', 'https://www.buddy4study.com/', 'Aditya Birla Capital Foundation')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResultsFoundState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center mt-6">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-800">No Private Scholarships Match Your Search</h4>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+          Try clearing your filter or using broader keywords (e.g., "Tata", "CSR", "Trust").
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE OTHER CATEGORIES ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="section-kicker">SWITCH TRACK</span>
+        <h2 class="section-title">Explore Other Scholarship Categories</h2>
+        <p class="section-subtitle mx-auto">Explore all 6 tracks curated to find government, international, and specialized funding.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="private.html" class="category-card border-2 border-schdent-purple">
+          <div class="category-icon-box"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title text-schdent-purple">Private</h4>
+          <span class="category-card-subtitle">Corporate & Trusts</span>
+        </a>
+        <a href="international.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">International</h4>
+          <span class="category-card-subtitle">Global Grants</span>
+        </a>
+        <a href="organisational.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="network" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Organisational</h4>
+          <span class="category-card-subtitle">NGOs & Foundations</span>
+        </a>
+        <a href="aid.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Aid</h4>
+          <span class="category-card-subtitle">Need-Based Grants</span>
+        </a>
+        <a href="research.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Research</h4>
+          <span class="category-card-subtitle">Ph.D. & Fellowships</span>
+        </a>
+        <a href="official-bond.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Official Bond</h4>
+          <span class="category-card-subtitle">Govt Direct Service</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <span class="section-kicker">UPDATES</span>
+      <h2 class="text-3xl font-heading font-extrabold text-slate-900">Get Private Grant Opening Alerts</h2>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">Corporate CSR deadlines are limited. Enter your email to receive direct notifications when application windows open.</p>
+      
+      <form id="newsletterForm" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+        <input type="email" id="newsletterEmail" placeholder="student@university.edu" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-schdent-purple/40" />
+        <button type="submit" class="btn-primary-orange text-sm shrink-0 w-full sm:w-auto">Subscribe</button>
+      </form>
+      <div id="newsletterSuccess" class="hidden text-xs font-bold text-emerald-600">✓ You are subscribed for private grant opening updates.</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="schdent-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid">
+        <div class="space-y-3">
+          <a href="index.html" class="schdent-logo">
+            <span>Schdent</span>
+            <span class="schdent-logo-dot"></span>
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Free Scholarships For Every Bright Student. Providing educational funding transparency worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Navigation</h5>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#participants">Participants</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#checker-section">Eligibility Portal</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Categories</h5>
+          <ul class="footer-links-list">
+            <li><a href="private.html">Private Scholarships</a></li>
+            <li><a href="international.html">International Grants</a></li>
+            <li><a href="organisational.html">Organisational Fellowships</a></li>
+            <li><a href="aid.html">Need-Based Financial Aid</a></li>
+            <li><a href="official-bond.html">Official Bond Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Direct Inquiries</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Need guidance regarding CSR grant applications or document attestation? Contact our scholar assistance desk.
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-slate-400">
+            <span><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <span class="text-xs font-medium text-slate-600">scholarships@schdent.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Schdent Inc. Built for Students & Educational Advancement. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">CSR Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE APPLICATION MODAL ================= -->
+  <div id="applicationModal" class="modal-overlay">
+    <div class="modal-window">
+      <button onclick="closeApplicationModal()" class="modal-close-btn" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="section-kicker">APPLICATION SUBMISSION</span>
+      <h3 id="appModalSchemeTitle" class="text-xl font-heading font-extrabold text-slate-900 mt-1">Scholarship Application</h3>
+      <p id="appModalProvider" class="text-xs text-slate-500 mt-0.5 mb-5">Private Scholarship Provider</p>
+
+      <form id="scholarshipAppForm" onsubmit="return submitScholarshipApplication(event)" class="space-y-3.5">
+        <div class="form-group">
+          <label class="form-label" for="applicantName">Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Arpitha Gowda" class="form-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label class="form-label" for="applicantEmail">Email Address *</label>
+            <input type="email" id="applicantEmail" required placeholder="student@univ.edu" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="applicantPhone">Phone Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="+91 98765 43210" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantCourse">Current Course & College *</label>
+          <input type="text" id="applicantCourse" required placeholder="e.g. B.Tech Computer Science, 2nd Year" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantIncome">Annual Household Income (₹) *</label>
+          <input type="number" id="applicantIncome" required placeholder="250000" class="form-input" />
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="btn-primary-orange w-full">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-window max-w-sm">
+      <button onclick="closeAuthModal()" class="modal-close-btn"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-center mb-5">
+        <h3 id="authTitle" class="text-xl font-heading font-extrabold text-slate-900">Welcome to Schdent</h3>
+        <p id="authSubtitle" class="text-xs text-slate-500 mt-1">Access verified scholarship applications</p>
+      </div>
+      <form onsubmit="return handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" required placeholder="student@univ.edu" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" required placeholder="••••••••" class="form-input" />
+        </div>
+        <button type="submit" class="btn-primary-purple w-full mt-2">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Common Script File -->
+  <script src="script.js" defer></script>
+  <!-- Firebase Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>

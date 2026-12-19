@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>International Scholarships - Global Study Grants | Schdent</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Common Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            schdent: {
+              orange: '#e59841',
+              'orange-hover': '#d4862f',
+              'orange-light': '#fef7ee',
+              purple: '#5444ca',
+              'purple-hover': '#4737b8',
+              'purple-light': '#f0edff',
+              'purple-soft': '#f7f6fe',
+              dark: '#1e2330',
+              muted: '#697488'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#fbfcff] text-slate-800 font-sans antialiased selection:bg-[#f0edff] selection:text-[#5444ca]">
+
+  <!-- Top Ambient Dot Grids -->
+  <div class="absolute top-8 left-4 w-28 h-28 dot-pattern opacity-60 pointer-events-none -z-10 hidden sm:block"></div>
+  <div class="absolute top-12 right-6 w-36 h-36 dot-pattern opacity-50 pointer-events-none -z-10 hidden md:block"></div>
+
+  <!-- ================= UNIVERSAL NAVIGATION BAR ================= -->
+  <header class="schdent-navbar sticky top-0 z-50 bg-[#fbfcff]/90 backdrop-blur-md border-b border-slate-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="schdent-logo flex items-center gap-2 group">
+        <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 group-hover:text-schdent-purple transition-colors">
+          Schdent
+        </span>
+        <span class="schdent-logo-dot w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="index.html" class="hover:text-schdent-purple transition-colors">Home</a>
+        <a href="index.html#participants" class="hover:text-schdent-purple transition-colors">Participants</a>
+        <a href="index.html#categories" class="text-schdent-purple font-bold transition-colors">Category</a>
+        <a href="index.html#checker-section" class="hover:text-schdent-purple transition-colors flex items-center gap-1.5">
+          <span>Eligibility Portal</span>
+          <span class="bg-schdent-orange-light text-schdent-orange text-[10px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+        </a>
+        <a href="index.html#about" class="hover:text-schdent-purple transition-colors">About Us</a>
+        <a href="index.html#contact" class="hover:text-schdent-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons (Dynamic Auth & Guest Mode) -->
+      <div id="headerAuthContainer" class="hidden md:flex items-center gap-3">
+        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full border border-slate-200/60 hidden sm:inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Guest
+        </span>
+        <button 
+          onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" 
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Login with Google</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn md:hidden text-slate-700 p-2" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer md:hidden">
+    <a href="index.html">Home</a>
+    <a href="index.html#participants">Participants</a>
+    <a href="index.html#categories" class="text-schdent-purple font-bold">Category</a>
+    <a href="index.html#checker-section">Eligibility Portal</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="pt-4 flex flex-col gap-2">
+      <button onclick="openAuthModal('login')" class="w-full text-center py-2.5 rounded-xl border border-slate-200 font-bold text-sm">Login</button>
+      <button onclick="openAuthModal('signup')" class="w-full text-center py-2.5 rounded-xl bg-schdent-orange text-white font-bold text-sm">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY HERO HEADER ================= -->
+  <section class="category-page-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#categories">Categories</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-800 font-bold">International Scholarships</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <span class="category-tag-kicker">GLOBAL OPPORTUNITY TRACK</span>
+          <h1 class="category-page-title text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900">
+            International Scholarships
+          </h1>
+          <p class="category-page-subtitle text-base sm:text-lg text-slate-600 mt-2">
+            Unlock fully funded study abroad scholarships, bilateral governmental agreements, and global university grants covering international tuition, round-trip airfare, and monthly living stipends.
+          </p>
+
+          <!-- Quick Highlight Badges -->
+          <div class="flex flex-wrap gap-2.5 mt-5">
+            <span class="badge-tag badge-purple"><i data-lucide="globe" class="w-3.5 h-3.5"></i> Global Bilateral Grants</span>
+            <span class="badge-tag badge-orange"><i data-lucide="plane" class="w-3.5 h-3.5"></i> Airfare & Living Stipend Included</span>
+            <span class="badge-tag badge-emerald"><i data-lucide="award" class="w-3.5 h-3.5"></i> 100% Tuition Fee Waivers</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#5444ca] text-white flex items-center justify-center shadow-xl shadow-indigo-500/25 border-2 border-indigo-200">
+            <i data-lucide="globe" class="w-12 h-12 stroke-[2]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="filter-search-toolbar">
+        <div class="filter-pills-row">
+          <button class="filter-pill-btn active" data-filter="all">All International (<span id="activeResultsCount">5</span>)</button>
+          <button class="filter-pill-btn" data-filter="Europe">Europe & UK</button>
+          <button class="filter-pill-btn" data-filter="NorthAmerica">USA & Canada</button>
+          <button class="filter-pill-btn" data-filter="AsiaPacific">Asia-Pacific</button>
+        </div>
+
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <input 
+            type="text" 
+            id="scholarshipSearchInput" 
+            class="search-input-box" 
+            placeholder="Search country, program, or grant..." 
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= OVERVIEW & BENEFITS ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10 text-center max-w-2xl mx-auto">
+        <span class="section-kicker">GLOBAL STUDY PATHWAYS</span>
+        <h2 class="section-title">Why Study Abroad With Full Funding?</h2>
+        <p class="section-subtitle mx-auto">International scholarships eliminate economic barriers for Indian scholars, opening doors to top research labs, global networks, and advanced credentials.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4">
+            <i data-lucide="banknote" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">Full Tuition Exemption</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Sponsors remit semester and annual institutional fees directly to partner universities, waiving 100% of international student tuition fees.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-orange-light text-schdent-orange flex items-center justify-center mb-4">
+            <i data-lucide="home" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">Monthly Living Allowance</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Scholars receive monthly maintenance stipends (€1,000–€1,600 or $1,400–$2,200) to comfortably cover student housing, food, and local transit.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+            <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">Airfare & Health Coverage</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Economy round-trip flight tickets between India and your destination country, plus mandatory comprehensive overseas student health insurance.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ELIGIBILITY & DOCUMENT CHECKLIST ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <div class="lg:col-span-6 space-y-5">
+          <span class="section-kicker">ADMISSIONS CRITERIA</span>
+          <h2 class="section-title">International Eligibility Standards</h2>
+          <p class="section-subtitle">While exact criteria vary by country, competitive international scholarship programs assess candidates across these key standards:</p>
+
+          <div class="space-y-3 pt-2">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-schdent-purple flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="award" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Academic Excellence (GPA &ge; 3.2 or Marks &ge; 70%)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Strong undergraduate or higher-secondary academic transcript with no active backlogs.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 text-schdent-orange flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="languages" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">English Language Proficiency</h4>
+                <p class="text-xs text-slate-600 mt-0.5">IELTS (min 6.5 band) or TOEFL iBT (min 85-90), or approved English-medium instruction certificate from your Indian college.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Clear Impact & Vision (SOP)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">A well-formulated Statement of Purpose explaining how your chosen course will contribute back to your home community.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Required Documents Checklist -->
+        <div class="lg:col-span-6 bg-white p-7 rounded-2xl border border-slate-200 shadow-card">
+          <span class="section-kicker">APPLICATION DOSSIER</span>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-4">Required Documents Checklist</h3>
+          <p class="text-xs text-slate-500 mb-5">Prepare official certified English copies of the following documents:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Valid International Passport (min 18 mo)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Official Degree Transcripts & Marksheets</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">IELTS / TOEFL / PTE Scorecard</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Two Academic Letters of Recommendation</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Statement of Purpose / Motivation Essay</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Curriculum Vitae (Europass / Standard)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCHOLARSHIP LISTINGS ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10">
+        <span class="section-kicker">FEATURED GLOBAL GRANTS</span>
+        <h2 class="section-title">Verified International Scholarship Listings</h2>
+        <p class="section-subtitle">Explore prestigious government fellowships and university alliances open to Indian citizens:</p>
+      </div>
+
+      <div id="scholarshipsListingContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Scheme 1: Commonwealth Master's Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Europe">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">UK & Commonwealth</span>
+              <span class="scholarship-amount-badge">100% Funded + £1,300/mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Commonwealth Master's Scholarship (UK)</h3>
+            <div class="scholarship-provider">Offered by: Commonwealth Scholarship Commission (CSC)</div>
+            <p class="scholarship-desc">
+              For talented graduates from Commonwealth countries to pursue full-time taught Master's degrees at leading UK universities.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 65% aggregate in undergraduate degree</span></li>
+              <li><i data-lucide="check"></i> <span>Covers full tuition fees and return airfare to UK</span></li>
+              <li><i data-lucide="check"></i> <span>Monthly stipend of £1,347 (London: £1,652)</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Bilateral UK Grant</span>
+            <button 
+              onclick="handleApplyNow('Commonwealth Master\'s Scholarship (UK)', 'https://cscuk.fcdo.gov.uk/', 'UK Foreign Office & CSC')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 2: DAAD Study Scholarships Germany -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Europe">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">Germany (EU)</span>
+              <span class="scholarship-amount-badge">Zero Tuition + €934/mo</span>
+            </div>
+
+            <h3 class="scholarship-title">DAAD Postgraduate Scholarships (Germany)</h3>
+            <div class="scholarship-provider">Offered by: German Academic Exchange Service (DAAD)</div>
+            <p class="scholarship-desc">
+              Supports Indian graduates pursuing Master's and research programs at public German universities. High emphasis on STEM and Green Energy.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Bachelor's degree completed within last 6 years</span></li>
+              <li><i data-lucide="check"></i> <span>English-taught or German-taught programs</span></li>
+              <li><i data-lucide="check"></i> <span>Includes health insurance and travel allowance</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">German Federal Govt</span>
+            <button 
+              onclick="handleApplyNow('DAAD Postgraduate Scholarships (Germany)', 'https://www.daad.in/', 'DAAD Germany')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 3: Fulbright-Nehru Master's Fellowships -->
+        <div class="scholarship-card scholarship-card-item" data-tag="NorthAmerica">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">United States</span>
+              <span class="scholarship-amount-badge">Full Funding + $2,100/mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Fulbright-Nehru Master's Fellowships (USA)</h3>
+            <div class="scholarship-provider">Offered by: United States-India Educational Foundation (USIEF)</div>
+            <p class="scholarship-desc">
+              Designed for outstanding Indians with at least three years of work experience to pursue Master's degree programs at selected US colleges.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>4-year Bachelor's or Master's with min 55% marks</span></li>
+              <li><i data-lucide="check"></i> <span>Minimum 3 years of full-time professional experience</span></li>
+              <li><i data-lucide="check"></i> <span>J-1 visa sponsorship and round-trip US travel</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">USIEF Bilateral Grant</span>
+            <button 
+              onclick="handleApplyNow('Fulbright-Nehru Master\'s Fellowships (USA)', 'https://www.usief.org.in/', 'USIEF & US Dept of State')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 4: Erasmus Mundus Joint Masters -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Europe">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">European Union</span>
+              <span class="scholarship-amount-badge">100% Tuition + €1,400/mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Erasmus Mundus Joint Master Degrees (EMJM)</h3>
+            <div class="scholarship-provider">Offered by: European Commission (EU)</div>
+            <p class="scholarship-desc">
+              Study across at least two or three different European universities during a 2-year joint Master's program with full EU funding.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>First higher education degree (Bachelor's) or equivalent</span></li>
+              <li><i data-lucide="check"></i> <span>Study in multiple countries (e.g. France, Sweden, Italy)</span></li>
+              <li><i data-lucide="check"></i> <span>No separate application fee required</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">European Union Flagship</span>
+            <button 
+              onclick="handleApplyNow('Erasmus Mundus Joint Master Degrees (EMJM)', 'https://erasmus-plus.ec.europa.eu/', 'European Commission')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 5: Australia Awards Scholarships -->
+        <div class="scholarship-card scholarship-card-item" data-tag="AsiaPacific">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">Australia</span>
+              <span class="scholarship-amount-badge">Full Fee + AUD $3,000/mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Australia Awards Scholarships (DFAT)</h3>
+            <div class="scholarship-provider">Offered by: Australian Department of Foreign Affairs and Trade</div>
+            <p class="scholarship-desc">
+              Long-term awards for international students from participating Indo-Pacific nations to undertake full-time undergraduate or postgraduate study.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Minimum 6.5 IELTS score (no band less than 6.0)</span></li>
+              <li><i data-lucide="check"></i> <span>Full tuition fees, airfare, and establishment allowance</span></li>
+              <li><i data-lucide="check"></i> <span>Overseas Student Health Cover (OSHC) included</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Australian Govt DFAT</span>
+            <button 
+              onclick="handleApplyNow('Australia Awards Scholarships (DFAT)', 'https://www.dfat.gov.au/people-to-people/australia-awards', 'Australian DFAT')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResultsFoundState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center mt-6">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-800">No International Scholarships Match Your Search</h4>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+          Try searching by country (e.g., "UK", "Germany", "USA", "Australia") or clearing filters.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE OTHER CATEGORIES ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="section-kicker">SWITCH TRACK</span>
+        <h2 class="section-title">Explore Other Scholarship Categories</h2>
+        <p class="section-subtitle mx-auto">Discover additional scholarships tailored for Indian universities, research fellowships, and government grants.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="private.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Private</h4>
+          <span class="category-card-subtitle">Corporate & Trusts</span>
+        </a>
+        <a href="international.html" class="category-card border-2 border-schdent-purple">
+          <div class="category-icon-box" style="background:#5444ca;color:#fff;"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title text-schdent-purple">International</h4>
+          <span class="category-card-subtitle">Global Grants</span>
+        </a>
+        <a href="organisational.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="network" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Organisational</h4>
+          <span class="category-card-subtitle">NGOs & Foundations</span>
+        </a>
+        <a href="aid.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Aid</h4>
+          <span class="category-card-subtitle">Need-Based Grants</span>
+        </a>
+        <a href="research.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Research</h4>
+          <span class="category-card-subtitle">Ph.D. & Fellowships</span>
+        </a>
+        <a href="official-bond.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Official Bond</h4>
+          <span class="category-card-subtitle">Govt Direct Service</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <span class="section-kicker">UPDATES</span>
+      <h2 class="text-3xl font-heading font-extrabold text-slate-900">Get Study Abroad Grant Opening Alerts</h2>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">International embassy deadlines occur once a year. Subscribe to receive timely warnings before application portals open.</p>
+      
+      <form id="newsletterForm" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+        <input type="email" id="newsletterEmail" placeholder="student@university.edu" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-schdent-purple/40" />
+        <button type="submit" class="btn-primary-orange text-sm shrink-0 w-full sm:w-auto">Subscribe</button>
+      </form>
+      <div id="newsletterSuccess" class="hidden text-xs font-bold text-emerald-600">✓ You are subscribed for global study grant updates.</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="schdent-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid">
+        <div class="space-y-3">
+          <a href="index.html" class="schdent-logo">
+            <span>Schdent</span>
+            <span class="schdent-logo-dot"></span>
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Free Scholarships For Every Bright Student. Providing educational funding transparency worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Navigation</h5>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#participants">Participants</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#checker-section">Eligibility Portal</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Categories</h5>
+          <ul class="footer-links-list">
+            <li><a href="private.html">Private Scholarships</a></li>
+            <li><a href="international.html">International Grants</a></li>
+            <li><a href="organisational.html">Organisational Fellowships</a></li>
+            <li><a href="aid.html">Need-Based Financial Aid</a></li>
+            <li><a href="official-bond.html">Official Bond Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Study Abroad Desk</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Need guidance regarding English language certification, SOP reviews, or visa requirements? Reach out to our advisors.
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-slate-400">
+            <span><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <span class="text-xs font-medium text-slate-600">global@schdent.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Schdent Inc. Built for Students & Educational Advancement. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">International Protocols</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION MODAL ================= -->
+  <div id="applicationModal" class="modal-overlay">
+    <div class="modal-window">
+      <button onclick="closeApplicationModal()" class="modal-close-btn" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="section-kicker">APPLICATION SUBMISSION</span>
+      <h3 id="appModalSchemeTitle" class="text-xl font-heading font-extrabold text-slate-900 mt-1">Scholarship Application</h3>
+      <p id="appModalProvider" class="text-xs text-slate-500 mt-0.5 mb-5">International Grant Partner</p>
+
+      <form id="scholarshipAppForm" onsubmit="return submitScholarshipApplication(event)" class="space-y-3.5">
+        <div class="form-group">
+          <label class="form-label" for="applicantName">Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Arpitha Gowda" class="form-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label class="form-label" for="applicantEmail">Email Address *</label>
+            <input type="email" id="applicantEmail" required placeholder="student@univ.edu" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="applicantPhone">Phone Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="+91 98765 43210" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantCourse">Degree Program & Target Country *</label>
+          <input type="text" id="applicantCourse" required placeholder="e.g. Master's in Data Science (UK / Germany)" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantIncome">Undergraduate Percentage / CGPA *</label>
+          <input type="text" id="applicantIncome" required placeholder="e.g. 82.5% or 8.4 CGPA" class="form-input" />
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="btn-primary-orange w-full">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-window max-w-sm">
+      <button onclick="closeAuthModal()" class="modal-close-btn"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-center mb-5">
+        <h3 id="authTitle" class="text-xl font-heading font-extrabold text-slate-900">Welcome to Schdent</h3>
+        <p id="authSubtitle" class="text-xs text-slate-500 mt-1">Access verified global study applications</p>
+      </div>
+      <form onsubmit="return handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" required placeholder="student@univ.edu" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" required placeholder="••••••••" class="form-input" />
+        </div>
+        <button type="submit" class="btn-primary-purple w-full mt-2">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Common Script File -->
+  <script src="script.js" defer></script>
+  <!-- Firebase Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>

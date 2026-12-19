@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schdent - Free Scholarships For Every Bright Student</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Common Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            schdent: {
+              orange: '#e59841',
+              'orange-hover': '#d4862f',
+              'orange-light': '#fef7ee',
+              purple: '#5444ca',
+              'purple-hover': '#4737b8',
+              'purple-light': '#f0edff',
+              'purple-soft': '#f7f6fe',
+              dark: '#1e2330',
+              muted: '#697488'
+            }
+          },
+          boxShadow: {
+            'card': '0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02)',
+            'card-hover': '0 20px 35px -5px rgba(84, 68, 202, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.04)',
+            'btn-orange': '0 10px 25px -4px rgba(229, 152, 65, 0.35)',
+            'btn-purple': '0 10px 25px -4px rgba(84, 68, 202, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Dot background matrix */
+    .dot-pattern {
+      background-image: radial-gradient(#d6d3f8 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+    .dot-pattern-light {
+      background-image: radial-gradient(#e2e6f0 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    /* Soft curved organic blob for hero visual */
+    .blob-shape {
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      transition: all 0.5s ease-in-out;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: white !important; color: black !important; font-size: 12pt; }
+      .card-shadow { box-shadow: none !important; border: 1px solid #e5e7eb !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#fbfcff] text-schdent-dark font-sans antialiased overflow-x-hidden selection:bg-[#f0edff] selection:text-schdent-purple">
+
+  <!-- Top Ambient Dots Background Elements -->
+  <div class="absolute top-8 left-4 w-28 h-28 dot-pattern opacity-60 pointer-events-none -z-10 hidden sm:block"></div>
+  <div class="absolute top-12 right-6 w-36 h-36 dot-pattern opacity-50 pointer-events-none -z-10 hidden md:block"></div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-[#fbfcff]/90 backdrop-blur-md border-b border-slate-100/80 transition-all no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 group-hover:text-schdent-purple transition-colors">
+          Schdent
+        </span>
+        <span class="w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#hero" class="text-slate-900 font-bold hover:text-schdent-purple transition-colors">Home</a>
+        <a href="#participants" class="hover:text-schdent-purple transition-colors">Participants</a>
+        <a href="#categories" class="hover:text-schdent-purple transition-colors">Category</a>
+        <a href="#checker-section" class="hover:text-schdent-purple transition-colors flex items-center gap-1.5">
+          <span>Eligibility Portal</span>
+          <span class="bg-schdent-orange-light text-schdent-orange text-[10px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+        </a>
+        <a href="#about" class="hover:text-schdent-purple transition-colors">About Us</a>
+        <a href="#contact" class="hover:text-schdent-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons (Dynamic Auth & Guest Mode) -->
+      <div id="headerAuthContainer" class="hidden md:flex items-center gap-3">
+        <!-- Rendered dynamically by firebase-auth.js -->
+        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full border border-slate-200/60 hidden sm:inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Guest
+        </span>
+        <button 
+          onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" 
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Login with Google</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn md:hidden text-slate-700 p-2" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer md:hidden">
+    <a href="index.html">Home</a>
+    <a href="#participants">Participants</a>
+    <a href="#categories">Category</a>
+    <a href="#checker-section">Eligibility Portal</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+    <div id="mobileAuthContainer" class="pt-4 flex flex-col gap-2">
+      <button onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-200 font-bold text-sm bg-white text-slate-700 hover:bg-slate-50 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span>Login with Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="hero" class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-6 space-y-6 sm:space-y-8 z-10">
+          
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-heading font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Free <span class="text-schdent-orange">Scholarships</span><br />
+              For Every Bright<br />
+              Student
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-500 max-w-lg leading-relaxed pt-1">
+              Get free scholarships for every level of education that every student who achieves for a bright future can get
+            </p>
+          </div>
+
+          <!-- Hero Actions -->
+          <div class="flex flex-wrap items-center gap-5 pt-2">
+            <a 
+              href="#checker-section" 
+              class="bg-schdent-orange hover:bg-schdent-orange-hover text-white text-base font-bold px-8 py-3.5 rounded-xl shadow-btn-orange hover:translate-y-[-1px] transition duration-200 inline-flex items-center justify-center gap-2"
+            >
+              <span>Submission</span>
+            </a>
+            
+            <button 
+              onclick="openSubmissionGuide()" 
+              class="text-sm sm:text-base font-semibold text-slate-600 hover:text-schdent-purple underline underline-offset-4 decoration-slate-300 hover:decoration-schdent-purple transition"
+            >
+              How to apply submission?
+            </button>
+          </div>
+
+          <!-- Student Avatars & Social Proof -->
+          <div class="pt-4 flex items-center gap-4">
+            <div class="flex -space-x-2.5 overflow-hidden">
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Student" />
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Student" />
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Student" />
+              <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Student" />
+            </div>
+            
+            <div>
+              <div class="flex items-center gap-1 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <span class="text-xs font-bold text-slate-800 ml-1">4.9</span>
+              </div>
+              <p class="text-xs text-slate-500 font-medium mt-0.5">Over 3,500+ successful scholarship recipients</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Visual with Organic Blob & Student Image -->
+        <div class="lg:col-span-6 relative flex justify-center items-center">
+          
+          <div class="relative w-full max-w-[460px] sm:max-w-[490px] aspect-[4/5] flex items-center justify-center">
+            
+            <!-- Purple Background Organic Blob Shape (Matching Reference) -->
+            <div class="absolute inset-4 sm:inset-6 bg-[#5444ca] rounded-[38%_62%_68%_32%_/_48%_44%_56%_52%] shadow-2xl shadow-indigo-500/25"></div>
+
+            <!-- Purple Dot Grid Pattern (Right Side of Blob) -->
+            <div class="absolute -right-4 sm:-right-8 top-16 w-24 h-48 dot-pattern opacity-80 pointer-events-none"></div>
+
+            <!-- Female Student Photo Holding Yellow Folder/Book -->
+            <div class="relative z-10 w-[84%] h-[94%] flex items-end justify-center overflow-visible">
+              <img 
+                src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=700&auto=format&fit=crop&q=85" 
+                alt="Bright Student" 
+                class="w-full h-full object-cover object-top rounded-3xl drop-shadow-2xl"
+              />
+            </div>
+
+            <!-- Floating Badge Top Left: Blue/Purple Book Badge -->
+            <div class="absolute top-10 left-0 sm:-left-3 z-20 bg-[#5444ca] text-white p-3.5 rounded-2xl shadow-xl shadow-indigo-900/20 flex items-center justify-center animate-bounce" style="animation-duration: 3.5s;">
+              <i data-lucide="book-open" class="w-6 h-6 text-white stroke-[2.2]"></i>
+            </div>
+
+            <!-- Floating Badge Bottom Right: Orange Medal Badge -->
+            <div class="absolute bottom-10 right-0 sm:-right-2 z-20 bg-schdent-orange text-white p-3.5 rounded-2xl shadow-xl shadow-orange-600/25 flex items-center justify-center animate-bounce" style="animation-duration: 4.2s;">
+              <i data-lucide="award" class="w-6 h-6 text-white stroke-[2.2]"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTICIPANT / STATS SECTION ================= -->
+  <section id="participants" class="py-16 sm:py-20 bg-white border-y border-slate-100 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left: Image Collage of Students -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="overflow-hidden rounded-2xl shadow-card aspect-[4/3]">
+              <img 
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&auto=format&fit=crop&q=80" 
+                alt="Students Cheering" 
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+            <div class="overflow-hidden rounded-2xl shadow-card aspect-square">
+              <img 
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=80" 
+                alt="Keyboard and Studying" 
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+          </div>
+          <div class="pt-8">
+            <div class="overflow-hidden rounded-2xl shadow-card h-[92%]">
+              <img 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&auto=format&fit=crop&q=80" 
+                alt="Group of Students" 
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Rapid Development Stats -->
+        <div class="lg:col-span-6 space-y-6">
+          
+          <div>
+            <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+              PARTICIPANT
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight leading-snug">
+              An Educational Service<br class="hidden sm:block" /> With Rapid Development
+            </h2>
+          </div>
+
+          <!-- Numbers / Stats Row (1050+, 3500+, 500+) -->
+          <div class="grid grid-cols-3 gap-4 pt-2 pb-2">
+            <div>
+              <div class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900">1050+</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Scholarship</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900">3500+</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Students</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900">500+</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Partner Univs</div>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+            With from highly educated experts, this team is top. They can provide essential needs for the morning's future development and empower students with transparent funding paths.
+          </p>
+
+          <div class="pt-2">
+            <a 
+              href="#checker-section" 
+              class="inline-flex items-center gap-2 text-sm font-bold text-schdent-purple hover:text-schdent-purple-hover group"
+            >
+              <span>Explore Verified Participants Directory</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US / OFFERINGS SECTION ================= -->
+  <section id="about" class="py-16 sm:py-24 bg-[#fbfcff] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-xl">
+          <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+            ABOUT US
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight leading-snug">
+            Free Scholarship<br />Provider By Schdent
+          </h2>
+        </div>
+        
+        <div class="max-w-md">
+          <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+            Have the opportunity to go to school or college without thinking about the cost? Just focus on studying and assignments given.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Feature Cards (Full College Cost, Transportation Costs, Learning Equipment) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1: Full College Cost -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-6">
+            <i data-lucide="landmark" class="w-6 h-6 stroke-[2]"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">
+            Full College Cost
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Comprehensive fees for students during the course of study covering 100% of tuition and registration charges.
+          </p>
+        </div>
+
+        <!-- Card 2: Transportation Costs -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-6">
+            <i data-lucide="plane" class="w-6 h-6 stroke-[2]"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">
+            Transportation Costs
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            The cost for each student's round trip from home to campus, semester transits, and daily commute allowances.
+          </p>
+        </div>
+
+        <!-- Card 3: Learning Equipment -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-6">
+            <i data-lucide="laptop" class="w-6 h-6 stroke-[2]"></i>
+          </div>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">
+            Learning Equipment
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            All equipment to support learning activities for each student, including laptops, lab gear, textbooks, and software.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY OF EACH SCHOLARSHIP SECTION ================= -->
+  <section id="categories" class="py-16 sm:py-24 bg-white border-t border-slate-100 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+          CATEGORIES
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight">
+          Category Of Each Scholarship
+        </h2>
+        <p class="text-sm text-slate-500 mt-3">
+          Explore specialized funding tracks curated for individual student profiles, academic excellence, and economic needs.
+        </p>
+      </div>
+
+      <!-- Categories Grid (6 Cards matching Mockup) -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+        
+        <!-- Category 1: Private -->
+        <a href="private.html" class="category-pill group bg-white rounded-2xl p-6 border border-slate-100 shadow-card hover:shadow-card-hover hover:border-schdent-purple/30 text-center transition duration-200 block">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 text-sm sm:text-base group-hover:text-schdent-purple transition">
+            Private
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">Corporate & Trusts</span>
+        </a>
+
+        <!-- Category 2: International (Elevated / Highlighted in Mockup) -->
+        <a href="international.html" class="category-pill group bg-white rounded-2xl p-6 border-2 border-schdent-purple/40 shadow-card-hover text-center transition duration-200 relative overflow-hidden block">
+          <div class="absolute top-2 right-2">
+            <span class="bg-schdent-orange text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Popular</span>
+          </div>
+          <div class="w-12 h-12 mx-auto rounded-xl bg-[#5444ca] text-white flex items-center justify-center mb-4 shadow-md shadow-indigo-500/30 group-hover:scale-110 transition-transform">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-schdent-purple text-sm sm:text-base">
+            International
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">Global Study Grants</span>
+        </a>
+
+        <!-- Category 3: Organisational -->
+        <a href="organisational.html" class="category-pill group bg-white rounded-2xl p-6 border border-slate-100 shadow-card hover:shadow-card-hover hover:border-schdent-purple/30 text-center transition duration-200 block">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="network" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 text-sm sm:text-base group-hover:text-schdent-purple transition">
+            Organisational
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">NGOs & Foundations</span>
+        </a>
+
+        <!-- Category 4: Aid -->
+        <a href="aid.html" class="category-pill group bg-white rounded-2xl p-6 border border-slate-100 shadow-card hover:shadow-card-hover hover:border-schdent-purple/30 text-center transition duration-200 block">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 text-sm sm:text-base group-hover:text-schdent-purple transition">
+            Aid
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">Need-Based Financial Aid</span>
+        </a>
+
+        <!-- Category 5: Research -->
+        <a href="research.html" class="category-pill group bg-white rounded-2xl p-6 border border-slate-100 shadow-card hover:shadow-card-hover hover:border-schdent-purple/30 text-center transition duration-200 block">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 text-sm sm:text-base group-hover:text-schdent-purple transition">
+            Research
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">Fellowships & Ph.D.</span>
+        </a>
+
+        <!-- Category 6: Official Bond -->
+        <a href="official-bond.html" class="category-pill group bg-white rounded-2xl p-6 border border-slate-100 shadow-card hover:shadow-card-hover hover:border-schdent-purple/30 text-center transition duration-200 block">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="badge-check" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 text-sm sm:text-base group-hover:text-schdent-purple transition">
+            Official Bond
+          </h4>
+          <span class="text-[11px] text-slate-400 mt-1 block">Govt & Direct Service</span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOR YOU WHO & VIDEO EXPERIENCE SECTION ================= -->
+  <section class="py-16 sm:py-20 bg-[#fbfcff] border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Text -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block">
+            FOR YOU WHO
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight leading-snug">
+            Empowering Every Dream With Real Funding
+          </h2>
+          <p class="text-sm sm:text-base text-slate-500 leading-relaxed">
+            Watch how scholars from every walk of life utilized Schdent to identify fully funded government and private grants, securing their tuition, books, and living expenses.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center gap-3 text-sm text-slate-700 font-medium">
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>No application fee or hidden costs</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-700 font-medium">
+              <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </div>
+              <span>Direct application links to official government & CSR portals</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Video Card Preview with Play Button -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
+            <img 
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&auto=format&fit=crop&q=80" 
+              alt="Hands on laptop studying" 
+              class="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-105 transition duration-700"
+            />
+            
+            <div class="absolute inset-0 bg-slate-900/30 flex items-center justify-center">
+              <button 
+                onclick="openVideoModal()" 
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-schdent-orange text-white flex items-center justify-center shadow-btn-orange hover:scale-110 transition duration-300 group-hover:bg-[#d4862f]"
+                title="Watch Video"
+              >
+                <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1"></i>
+              </button>
+            </div>
+
+            <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-800">Student Success Story: From Application to Grant</span>
+              <span class="text-schdent-purple font-semibold">2:45 min</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE ELIGIBILITY CHECKER & SUBMISSION SECTION ================= -->
+  <section id="checker-section" class="py-16 sm:py-24 bg-white border-t border-slate-100 relative">
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+          SUBMISSION & ELIGIBILITY PORTAL
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight">
+          Find Your Matching Scholarships
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-2">
+          Calculate your eligibility across Central (NSP), State (SSP Karnataka, etc.), AICTE, and Private CSR scholarships instantly.
+        </p>
+
+        <!-- Quick Demo Profiles -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5 no-print">
+          <span class="text-xs text-slate-400 font-semibold">Try sample student:</span>
+          <button onclick="prefillSample('girlsEng')" class="text-xs font-bold text-schdent-purple bg-schdent-purple-light hover:bg-[#e4dfff] px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> Demo: Arpitha (B.Tech Female)
+          </button>
+          <button onclick="prefillSample('scCollege')" class="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> Demo: SC Merit Student
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Checker Two-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Form Column -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-card p-6 sm:p-7 no-print">
+          
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-schdent-purple"></i> Student Profile
+              </h3>
+              <p class="text-xs text-slate-400">Fill in your information to calculate eligible schemes</p>
+            </div>
+            <button type="button" onclick="resetForm()" class="text-xs font-semibold text-slate-400 hover:text-rose-600 flex items-center gap-1 transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+
+          <form id="scholarshipForm" onsubmit="event.preventDefault(); evaluateEligibility();" class="space-y-4">
+            
+            <!-- Full Name -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" for="name">
+                Full Name <span class="text-rose-500">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <i data-lucide="user" class="w-4 h-4"></i>
+                </span>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  placeholder="e.g. Arpitha Gowda" 
+                  required
+                  class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple transition"
+                />
+              </div>
+            </div>
+
+            <!-- Gender & Age -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="gender">
+                  Gender <span class="text-rose-500">*</span>
+                </label>
+                <select 
+                  id="gender" 
+                  name="gender" 
+                  required
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+                >
+                  <option value="">Select</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="age">
+                  Age (Years) <span class="text-rose-500">*</span>
+                </label>
+                <input 
+                  type="number" 
+                  id="age" 
+                  name="age" 
+                  min="10" 
+                  max="60" 
+                  value="19"
+                  placeholder="19" 
+                  required
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple transition"
+                />
+              </div>
+            </div>
+
+            <!-- Domicile State -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" for="state">
+                Domicile / Home State <span class="text-rose-500">*</span>
+              </label>
+              <select 
+                id="state" 
+                name="state" 
+                required
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+              >
+                <option value="Karnataka" selected>Karnataka</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="North Eastern States">North Eastern States (NER)</option>
+                <option value="Other">Other Indian State / UT / International</option>
+              </select>
+            </div>
+
+            <!-- Category & Religion -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="category">
+                  Social Category <span class="text-rose-500">*</span>
+                </label>
+                <select 
+                  id="category" 
+                  name="category" 
+                  required
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+                >
+                  <option value="">Select Category</option>
+                  <option value="General">General (Unreserved)</option>
+                  <option value="OBC">OBC</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="EWS">EWS</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="religion">
+                  Religion / Community
+                </label>
+                <select 
+                  id="religion" 
+                  name="religion" 
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+                >
+                  <option value="Hindu">Hindu / None</option>
+                  <option value="Muslim">Muslim (Minority)</option>
+                  <option value="Christian">Christian (Minority)</option>
+                  <option value="Sikh">Sikh (Minority)</option>
+                  <option value="Buddhist">Buddhist (Minority)</option>
+                  <option value="Jain">Jain (Minority)</option>
+                  <option value="Parsi">Parsi (Minority)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Special Criteria -->
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-2 text-xs">
+              <label class="font-bold text-slate-600 block mb-1">Special Criteria (Check if applicable):</label>
+              
+              <label class="flex items-center gap-2 cursor-pointer select-none text-slate-700">
+                <input type="checkbox" id="isPwd" class="rounded border-slate-300 text-schdent-purple focus:ring-schdent-purple w-4 h-4">
+                <span>Person with Benchmark Disability (PwD &ge; 40%)</span>
+              </label>
+              
+              <label class="flex items-center gap-2 cursor-pointer select-none text-slate-700">
+                <input type="checkbox" id="isSingleGirl" class="rounded border-slate-300 text-schdent-purple focus:ring-schdent-purple w-4 h-4">
+                <span>Single Girl Child in Family</span>
+              </label>
+              
+              <label class="flex items-center gap-2 cursor-pointer select-none text-slate-700">
+                <input type="checkbox" id="isArmedForces" class="rounded border-slate-300 text-schdent-purple focus:ring-schdent-purple w-4 h-4">
+                <span>Ward of Ex-Servicemen / CAPF / Armed Forces</span>
+              </label>
+
+              <label class="flex items-center gap-2 cursor-pointer select-none text-slate-700">
+                <input type="checkbox" id="isOrphan" class="rounded border-slate-300 text-schdent-purple focus:ring-schdent-purple w-4 h-4">
+                <span>Orphan / COVID-19 Parent Loss</span>
+              </label>
+            </div>
+
+            <!-- Education Level & Stream -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="level">
+                  Course Level <span class="text-rose-500">*</span>
+                </label>
+                <select 
+                  id="level" 
+                  name="level" 
+                  required
+                  onchange="handleCourseStream()"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+                >
+                  <option value="Class 9-10">Class 9th - 10th</option>
+                  <option value="Class 11-12">Class 11th - 12th / PUC</option>
+                  <option value="Diploma">Diploma / ITI</option>
+                  <option value="Undergraduate" selected>Undergraduate Degree</option>
+                  <option value="Postgraduate">Postgraduate Degree</option>
+                  <option value="PhD">Ph.D. / Research</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="stream">
+                  Discipline / Stream <span class="text-rose-500">*</span>
+                </label>
+                <select 
+                  id="stream" 
+                  name="stream" 
+                  required
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple bg-white transition"
+                >
+                  <option value="Engineering">Engineering / Tech (AICTE)</option>
+                  <option value="Medical">Medical / Pharmacy</option>
+                  <option value="Pure Science">Natural & Pure Sciences</option>
+                  <option value="Commerce">Commerce / Management</option>
+                  <option value="Arts">Arts / Law / Humanities</option>
+                  <option value="General">General Academic / School</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Marks Percentage -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-slate-700" for="marks">
+                  Previous Exam Marks (%) <span class="text-rose-500">*</span>
+                </label>
+                <span class="text-xs text-schdent-purple font-bold font-mono" id="marksDisplay">78%</span>
+              </div>
+              <input 
+                type="range" 
+                id="marksSlider" 
+                min="35" 
+                max="100" 
+                value="78"
+                step="1"
+                oninput="syncMarks(this.value)"
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-schdent-orange mb-1"
+              />
+              <input 
+                type="number" 
+                id="marks" 
+                name="marks" 
+                min="35" 
+                max="100" 
+                value="78" 
+                step="0.1" 
+                required
+                oninput="syncMarksFromInput(this.value)"
+                class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40"
+              />
+            </div>
+
+            <!-- Annual Family Income -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-slate-700" for="income">
+                  Annual Household Income (₹) <span class="text-rose-500">*</span>
+                </label>
+                <span class="text-xs font-bold text-schdent-orange bg-schdent-orange-light px-2 py-0.5 rounded border border-orange-200 font-mono" id="incomeBadge">
+                  ₹ 2,00,000 / yr
+                </span>
+              </div>
+              
+              <div class="flex flex-wrap gap-1 mb-2">
+                <button type="button" onclick="setIncome(100000)" class="text-[10px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700 font-medium transition">₹1.0L</button>
+                <button type="button" onclick="setIncome(200000)" class="text-[10px] px-2 py-0.5 bg-schdent-orange-light text-schdent-orange border border-orange-200 rounded font-bold transition">₹2.0L</button>
+                <button type="button" onclick="setIncome(250000)" class="text-[10px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700 font-medium transition">₹2.5L</button>
+                <button type="button" onclick="setIncome(450000)" class="text-[10px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700 font-medium transition">₹4.5L</button>
+                <button type="button" onclick="setIncome(800000)" class="text-[10px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-700 font-medium transition">₹8.0L</button>
+              </div>
+
+              <input 
+                type="number" 
+                id="income" 
+                name="income" 
+                min="0" 
+                step="5000" 
+                value="200000" 
+                required
+                oninput="updateIncomeBadge(this.value)"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 focus:border-schdent-purple transition"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button 
+                type="submit" 
+                class="w-full bg-schdent-orange hover:bg-schdent-orange-hover text-white font-bold py-3 px-4 rounded-xl shadow-btn-orange transition duration-200 flex items-center justify-center gap-2 group"
+              >
+                <span>Check Eligible Scholarships</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+        <!-- Right Results Column -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Empty State (Before form check) -->
+          <div id="initialState" class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-8 text-center sm:py-16 shadow-sm">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4">
+              <i data-lucide="search" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-xl font-heading font-bold text-slate-800">Your Eligibility Results Will Appear Here</h4>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-2">
+              Fill in your details in the form on the left and click <strong>"Check Eligible Scholarships"</strong> or test right away using the quick demo buttons.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <button onclick="prefillSample('girlsEng')" class="px-4 py-2 bg-schdent-purple text-white text-xs font-bold rounded-xl shadow-btn-purple transition flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Run Demo (B.Tech Female)
+              </button>
+              <button onclick="prefillSample('scCollege')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Run Demo (SC College Student)
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Container (Shown when calculated) -->
+          <div id="resultsContainer" class="hidden space-y-6">
+            
+            <!-- Summary Banner Card (Schdent Purple Gradient) -->
+            <div class="bg-gradient-to-r from-[#5444ca] to-[#3f2fb8] text-white rounded-2xl p-6 shadow-xl shadow-indigo-900/15 card-shadow">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <span class="inline-block text-xs uppercase tracking-wider font-extrabold text-indigo-200">Schdent Eligibility Report</span>
+                  <h3 class="text-2xl font-heading font-extrabold text-white mt-0.5" id="resultCandidateName">
+                    Results for Arpitha Gowda
+                  </h3>
+                  <div id="resultMetaBadges" class="flex flex-wrap gap-1.5 mt-2"></div>
+                </div>
+
+                <!-- Print Report Button -->
+                <button 
+                  onclick="window.print()" 
+                  class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/20 transition flex items-center gap-1.5 backdrop-blur-sm no-print"
+                  title="Print or Save as PDF"
+                >
+                  <i data-lucide="printer" class="w-4 h-4"></i> Print Report
+                </button>
+              </div>
+
+              <!-- Stats Ribbon -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-indigo-400/30">
+                <div class="bg-white/10 rounded-xl p-3 backdrop-blur-sm">
+                  <span class="text-xs text-indigo-200 block font-medium">Eligible Schemes</span>
+                  <span class="text-2xl font-heading font-extrabold text-white" id="eligibleCount">0</span>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 backdrop-blur-sm">
+                  <span class="text-xs text-indigo-200 block font-medium">Max Potential Benefit</span>
+                  <span class="text-2xl font-heading font-extrabold text-amber-300" id="maxBenefit">₹0</span>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 backdrop-blur-sm col-span-2 sm:col-span-1">
+                  <span class="text-xs text-indigo-200 block font-medium">Status</span>
+                  <span class="text-sm font-bold text-emerald-300 flex items-center gap-1 mt-1">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Criteria Matched
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Pills & Search -->
+            <div class="bg-white p-3 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+              <div class="flex flex-wrap gap-1.5 text-xs font-bold" id="filterPills">
+                <button onclick="filterSchemes('all')" class="filter-btn active px-3 py-1.5 rounded-lg bg-schdent-purple text-white transition" data-filter="all">All (<span id="pillAll">0</span>)</button>
+                <button onclick="filterSchemes('Central')" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-filter="Central">Central Govt</button>
+                <button onclick="filterSchemes('State')" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-filter="State">State Domicile</button>
+                <button onclick="filterSchemes('Technical')" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-filter="Technical">Technical/Degree</button>
+                <button onclick="filterSchemes('Girls')" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-filter="Girls">Special/Girls</button>
+              </div>
+
+              <div class="relative w-full sm:w-44 text-xs">
+                <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                  <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                </span>
+                <input 
+                  type="text" 
+                  id="searchSchemeInput" 
+                  placeholder="Search scheme..." 
+                  oninput="searchSchemes(this.value)"
+                  class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-schdent-purple text-xs"
+                />
+              </div>
+            </div>
+
+            <!-- Matching Schemes List -->
+            <div id="schemesList" class="space-y-4"></div>
+
+            <!-- Ineligible Schemes Accordion -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 no-print">
+              <button 
+                type="button" 
+                onclick="toggleIneligibleSection()" 
+                class="w-full flex items-center justify-between text-left"
+              >
+                <div class="flex items-center gap-2">
+                  <div class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-800">Schemes You Do Not Qualify For Right Now</h4>
+                    <p class="text-xs text-slate-400">Click to view criteria that were not satisfied</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" id="ineligibleChevron" class="w-5 h-5 text-slate-400 transition-transform"></i>
+              </button>
+
+              <div id="ineligibleList" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-3"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER SECTION ================= -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-100 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      
+      <div>
+        <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+          NEWSLETTER
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight">
+          Submit For Updated Scholarship Announcements
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-2 max-w-lg mx-auto">
+          Never miss an upcoming deadline, new quota announcement, or state endowment opening.
+        </p>
+      </div>
+
+      <!-- Newsletter Input -->
+      <form onsubmit="event.preventDefault(); handleNewsletter();" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+        <input 
+          type="email" 
+          id="newsletterEmail" 
+          placeholder="Enter your student email..." 
+          required 
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm"
+        />
+        <button 
+          type="submit" 
+          class="w-full sm:w-auto bg-schdent-orange hover:bg-schdent-orange-hover text-white text-sm font-bold px-6 py-3 rounded-xl shadow-btn-orange transition shrink-0"
+        >
+          Subscribe
+        </button>
+      </form>
+      <div id="newsletterSuccess" class="hidden text-xs font-bold text-emerald-600">
+        ✓ Thank you for subscribing! We will alert you whenever new scholarships open.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="py-16 sm:py-24 bg-[#f8f9fd] border-t border-slate-100 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Column: Support Info & Trust Markers -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-2">
+              GET IN TOUCH
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 tracking-tight leading-snug">
+              Direct Contact With Schdent Admissions & Legal Counseling Desk
+            </h2>
+            <p class="text-sm sm:text-base text-slate-500 leading-relaxed mt-3">
+              Have questions regarding application eligibility, domicile requirements, CSR trusts, or official bond tenures? Send your inquiry directly to our administrative desk.
+            </p>
+          </div>
+
+          <!-- Contact Details Cards -->
+          <div class="space-y-4 pt-2">
+            
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Official Admin Desk</h4>
+                <a href="mailto:arpitha2664@gmail.com" class="text-sm font-bold text-slate-800 hover:text-schdent-purple transition">
+                  arpitha2664@gmail.com
+                </a>
+                <p class="text-xs text-slate-500 mt-0.5">Direct mail dispatch with student reply routing</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-schdent-orange-light text-schdent-orange flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Verified Authentication</h4>
+                <div class="text-sm font-bold text-slate-800">No Fake Profiles &bull; Google Verified</div>
+                <p class="text-xs text-slate-500 mt-0.5">Inquiries are authenticated through Google to prevent spam and ensure real student delivery.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Desk Working Hours</h4>
+                <div class="text-sm font-bold text-slate-800">Monday &ndash; Friday &bull; 9:00 AM &ndash; 6:00 PM IST</div>
+                <p class="text-xs text-slate-500 mt-0.5">Average response time: 24 to 48 business hours.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-card relative">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+              <div>
+                <h3 class="text-xl font-heading font-bold text-slate-900">Send Your Inquiry</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Fill in your query details below</p>
+              </div>
+              <div id="contactAuthBadge">
+                <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-1.5 rounded-full font-medium">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <span>Guest Mode &bull; Google Sign-in prompted on sending</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="contactForm" onsubmit="event.preventDefault(); handleContactSubmit();" class="space-y-4">
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Full Name -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Your Full Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="contactName" 
+                    required 
+                    placeholder="e.g. John Doe"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm"
+                  />
+                </div>
+
+                <!-- Verified Email -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Email Address <span class="text-rose-500">*</span>
+                  </label>
+                  <input 
+                    type="email" 
+                    id="contactEmail" 
+                    required 
+                    placeholder="student@university.edu"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Phone / WhatsApp -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Phone / WhatsApp Number
+                  </label>
+                  <input 
+                    type="tel" 
+                    id="contactPhone" 
+                    placeholder="+91 98765 43210"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm"
+                  />
+                </div>
+
+                <!-- Inquiry Category -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Inquiry Category <span class="text-rose-500">*</span>
+                  </label>
+                  <select 
+                    id="contactCategory" 
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm bg-white"
+                  >
+                    <option value="Eligibility Portal Clarification">Eligibility Portal Clarification</option>
+                    <option value="Private Scholarship Application">Private Scholarship Application</option>
+                    <option value="International Grant Guidance">International Grant Guidance</option>
+                    <option value="Organisational Fellowships">Organisational Fellowships</option>
+                    <option value="Government Official Bond & Rural Terms">Government Official Bond & Rural Terms</option>
+                    <option value="Document Attestation & Verification">Document Attestation & Verification</option>
+                    <option value="General Query / Technical Support">General Query / Technical Support</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Detailed Message / Question <span class="text-rose-500">*</span>
+                </label>
+                <textarea 
+                  id="contactMessage" 
+                  rows="4" 
+                  required 
+                  placeholder="Please describe your scholarship background, current course/year, and what assistance you require..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-schdent-purple/40 text-sm resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Submit button & Status message -->
+              <div class="pt-2">
+                <button 
+                  type="submit" 
+                  id="contactSubmitBtn" 
+                  class="w-full bg-schdent-orange hover:bg-schdent-orange-hover text-white font-bold text-sm py-3.5 px-6 rounded-xl shadow-btn-orange transition flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4 mr-1 inline" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                  </svg>
+                  <span>Sign In with Google & Send</span>
+                </button>
+              </div>
+
+              <div id="contactStatusMessage" class="hidden text-center text-xs font-semibold py-2"></div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="site-footer" class="bg-white border-t border-slate-100 py-12 text-slate-600 text-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-100">
+        
+        <!-- Col 1: Logo & Mission -->
+        <div class="space-y-3 md:col-span-1">
+          <a href="#" class="flex items-center gap-2">
+            <span class="font-heading font-extrabold text-2xl tracking-tight text-slate-900">
+              Schdent
+            </span>
+            <span class="w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Free Scholarships For Every Bright Student. Providing educational funding transparency worldwide.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Quick Links</h5>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li><a href="#hero" class="hover:text-schdent-purple transition">Home</a></li>
+            <li><a href="#participants" class="hover:text-schdent-purple transition">Participants</a></li>
+            <li><a href="#about" class="hover:text-schdent-purple transition">About Us</a></li>
+            <li><a href="#categories" class="hover:text-schdent-purple transition">Categories</a></li>
+            <li><a href="#checker-section" class="hover:text-schdent-purple transition">Eligibility Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Categories -->
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Scholarship Types</h5>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li><a href="#categories" class="hover:text-schdent-purple transition">Private Scholarships</a></li>
+            <li><a href="#categories" class="hover:text-schdent-purple transition">International Grants</a></li>
+            <li><a href="#categories" class="hover:text-schdent-purple transition">Organisational Fellowships</a></li>
+            <li><a href="#categories" class="hover:text-schdent-purple transition">Need-Based Financial Aid</a></li>
+            <li><a href="#categories" class="hover:text-schdent-purple transition">Government Official Bonds</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Portals Aligned -->
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Verified Portals</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Aligned with National Scholarship Portal (NSP), State Domicile SSP, AICTE Technical Schemes, and Verified CSR Grants.
+          </p>
+          <div class="mt-4 flex items-center gap-3 text-slate-400">
+            <span class="hover:text-schdent-purple cursor-pointer transition"><i data-lucide="twitter" class="w-4 h-4"></i></span>
+            <span class="hover:text-schdent-purple cursor-pointer transition"><i data-lucide="linkedin" class="w-4 h-4"></i></span>
+            <span class="hover:text-schdent-purple cursor-pointer transition"><i data-lucide="facebook" class="w-4 h-4"></i></span>
+            <span class="hover:text-schdent-purple cursor-pointer transition"><i data-lucide="instagram" class="w-4 h-4"></i></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div>
+          © 2026 Schdent Inc. Built for Students & Educational Advancement. All rights reserved.
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:underline">Privacy Policy</a>
+          <a href="#" class="hover:underline">Terms of Service</a>
+          <a href="#" class="hover:underline">Cookie Preferences</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Submission Guide Modal -->
+  <div id="guideModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('guideModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-xs font-heading font-extrabold text-schdent-orange tracking-widest uppercase block mb-1">
+        SUBMISSION GUIDE
+      </span>
+      <h3 class="text-xl font-heading font-extrabold text-slate-900">
+        How To Apply For Free Scholarships
+      </h3>
+      <p class="text-xs text-slate-500 mt-1">
+        Follow these 4 simple steps to secure financial support for your studies:
+      </p>
+
+      <div class="mt-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-schdent-orange text-white font-bold text-xs flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h5 class="text-sm font-bold text-slate-800">Fill in the Student Profile</h5>
+            <p class="text-xs text-slate-500">Enter your course level, domicile state, academic percentage, and annual household income.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-schdent-orange text-white font-bold text-xs flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h5 class="text-sm font-bold text-slate-800">Review Matched Schemes</h5>
+            <p class="text-xs text-slate-500">The calculator filters schemes where your qualifications meet 100% of the required criteria.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-schdent-orange text-white font-bold text-xs flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h5 class="text-sm font-bold text-slate-800">Gather Required Documents</h5>
+            <p class="text-xs text-slate-500">Check each scheme's required document checklist (marksheet, income certificate, Aadhaar, bonafide).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-schdent-orange text-white font-bold text-xs flex items-center justify-center shrink-0">4</div>
+          <div>
+            <h5 class="text-sm font-bold text-slate-800">Submit on Official Portal</h5>
+            <p class="text-xs text-slate-500">Click "Apply on Official Portal" to directly register on NSP, SSP, or corporate trust websites.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+        <button onclick="closeModal('guideModal')" class="bg-schdent-purple text-white text-xs font-bold px-5 py-2.5 rounded-xl">
+          Got it!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Auth Modal (Firebase Google Authentication) -->
+  <div id="authModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center">
+      <button onclick="closeModal('authModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="font-heading font-extrabold text-2xl text-slate-900">Schdent</span>
+        <h4 class="text-lg font-bold text-slate-800 mt-2" id="authTitle">Sign In with Google</h4>
+        <p class="text-xs text-slate-500 mt-1" id="authSubtitle">Verify your identity with Google to submit verified inquiries and access scholarship updates.</p>
+      </div>
+
+      <div class="space-y-4">
+        <button 
+          type="button"
+          onclick="if(window.SchdentAuth){ window.SchdentAuth.signInWithGoogle().then(() => closeModal('authModal')).catch(()=>{}); }" 
+          class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="text-[11px] text-slate-400">
+          Schdent operates with zero fake user records. All inquiries are verified directly through your Google account.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-black rounded-3xl max-w-3xl w-full p-2 relative shadow-2xl overflow-hidden aspect-video flex items-center justify-center">
+      <button onclick="closeModal('videoModal')" class="absolute top-4 right-4 z-20 text-white bg-white/20 hover:bg-white/40 p-2 rounded-full backdrop-blur-sm transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <!-- Video player or interactive preview -->
+      <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-slate-900 text-white">
+        <div class="w-16 h-16 rounded-full bg-schdent-orange text-white flex items-center justify-center mb-4 animate-pulse">
+          <i data-lucide="play" class="w-8 h-8 fill-current ml-1"></i>
+        </div>
+        <h4 class="text-xl font-heading font-bold">Schdent Student Success Video</h4>
+        <p class="text-sm text-slate-400 max-w-md mt-2">
+          "How over 3,500 students unlocked free funding for tuition, dorms, and learning equipment."
+        </p>
+        <button onclick="closeModal('videoModal')" class="mt-6 text-xs text-schdent-orange font-bold border border-schdent-orange px-4 py-2 rounded-xl hover:bg-schdent-orange hover:text-white transition">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // -----------------------------------------------------------
+    // SCHOLARSHIPS & GOVERNMENT SCHEMES DATABASE
+    // -----------------------------------------------------------
+    const SCHOLARSHIPS_DB = [
+      {
+        id: "csss",
+        name: "Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+        provider: "Department of Higher Education (Ministry of Education, GoI)",
+        tag: "Central",
+        categoryType: "Official Bond",
+        benefitDisplay: "₹12,000 to ₹20,000 / year",
+        benefitAmount: 20000,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "National Scholarship Portal (NSP)",
+        summary: "For meritorious students from families with modest income, pursuing regular degree courses in recognized colleges/universities.",
+        documents: ["12th Board Marksheet", "Income Certificate (< 4.5 Lakhs)", "College Admission Proof / Bonafide", "Aadhaar Card", "Bank Passbook"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (!["Undergraduate", "Postgraduate"].includes(s.level)) {
+            fails.push("Must be enrolled in College/University (Undergraduate or Postgraduate)");
+          }
+          if (s.marks < 80) {
+            fails.push("Requires minimum 80% (or above 80th percentile) in Class 12th board exam");
+          }
+          if (s.income > 450000) {
+            fails.push("Annual family income must not exceed ₹4,50,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["Academic marks &ge; 80%", "Enrolled in higher education", "Annual income &le; ₹4.5 Lakhs"], fails };
+        }
+      },
+      {
+        id: "pms-sc",
+        name: "Post-Matric Scholarship for SC Students (PMS-SC)",
+        provider: "Ministry of Social Justice and Empowerment, GoI",
+        tag: "Central",
+        categoryType: "Aid",
+        benefitDisplay: "100% Tuition Waiver + up to ₹13,500/year Allowance",
+        benefitAmount: 35000,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "National Scholarship Portal / State NSP",
+        summary: "Centrally sponsored scheme providing complete fee reimbursement and maintenance allowance for Scheduled Caste students post 10th standard.",
+        documents: ["Caste Certificate (SC)", "Income Certificate (Tahsildar issued)", "Previous Marksheet", "Fee Receipt", "Aadhaar & Bank Account"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.category !== "SC") {
+            fails.push("Only applicable for students belonging to Scheduled Caste (SC)");
+          }
+          if (["Class 9-10"].includes(s.level)) {
+            fails.push("Applicable only for Post-Matric courses (11th, 12th, Diploma, Degree, PG, PhD)");
+          }
+          if (s.income > 250000) {
+            fails.push("Annual family income must not exceed ₹2,50,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["SC Category verified", "Enrolled in Post-Matric study", "Annual income &le; ₹2.5 Lakhs"], fails };
+        }
+      },
+      {
+        id: "pms-st",
+        name: "Post-Matric Scholarship for ST Students (PMS-ST)",
+        provider: "Ministry of Tribal Affairs, GoI",
+        tag: "Central",
+        categoryType: "Aid",
+        benefitDisplay: "100% Tuition Waiver + up to ₹13,500/year Allowance",
+        benefitAmount: 35000,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "National Scholarship Portal (NSP)",
+        summary: "Comprehensive financial support for Scheduled Tribe students pursuing higher secondary, vocational, technical, or university degrees.",
+        documents: ["ST Tribe Certificate", "Income Certificate", "Bonafide Certificate", "Marksheet", "Aadhaar-seeded Bank Account"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.category !== "ST") {
+            fails.push("Only applicable for students belonging to Scheduled Tribe (ST)");
+          }
+          if (["Class 9-10"].includes(s.level)) {
+            fails.push("Applicable for Post-Matric studies (11th and above)");
+          }
+          if (s.income > 250000) {
+            fails.push("Annual family income must be within ₹2,50,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["ST Category verified", "Post-Matric level", "Annual income &le; ₹2.5 Lakhs"], fails };
+        }
+      },
+      {
+        id: "pms-obc",
+        name: "Post-Matric Scholarship for OBC & EBC Students",
+        provider: "Ministry of Social Justice & State Backward Classes Dept.",
+        tag: "Central",
+        categoryType: "Aid",
+        benefitDisplay: "Tuition Fee Support + ₹4,000 to ₹10,000/year",
+        benefitAmount: 18000,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "NSP / State Scholarship Portal",
+        summary: "Assists OBC and Economically Backward Class students at post-matriculation stage to enable them to complete their education.",
+        documents: ["OBC Non-Creamy Layer Certificate", "Income Certificate", "College Fee Structure", "Previous Exam Marksheet", "Aadhaar"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (!["OBC", "EWS"].includes(s.category)) {
+            fails.push("Applicable for OBC or EWS/EBC candidates");
+          }
+          if (["Class 9-10"].includes(s.level)) {
+            fails.push("Must be studying in Class 11th, 12th, Diploma, Degree, or PG");
+          }
+          if (s.income > 250000) {
+            fails.push("Annual family income must not exceed ₹2,50,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["OBC/EWS category verified", "Post-Matric course", "Annual income &le; ₹2.5 Lakhs"], fails };
+        }
+      },
+      {
+        id: "pragati-girls",
+        name: "AICTE Pragati Scholarship for Girl Students",
+        provider: "All India Council for Technical Education (AICTE)",
+        tag: "Girls",
+        categoryType: "Organisational",
+        benefitDisplay: "₹50,000 per year of study",
+        benefitAmount: 50000,
+        portalUrl: "https://www.aicte-india.org/",
+        portalName: "AICTE Portal / National Scholarship Portal",
+        summary: "Designed to empower young women pursuing technical education (Degree or Diploma) in AICTE-approved institutions across India.",
+        documents: ["AICTE Institute Admission Letter", "10th & 12th Marksheets", "Income Certificate (< 8 Lakhs)", "Aadhaar Card", "Tuition Fee Receipt"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.gender !== "Female") {
+            fails.push("Exclusively reserved for female students");
+          }
+          if (s.stream !== "Engineering" && s.level !== "Diploma") {
+            fails.push("Must be enrolled in Technical / Engineering Degree or Diploma course");
+          }
+          if (!["Undergraduate", "Diploma"].includes(s.level)) {
+            fails.push("Available for 1st year (or Lateral Entry 2nd year) Degree or Diploma students");
+          }
+          if (s.income > 800000) {
+            fails.push("Annual family income must be less than ₹8,00,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["Female candidate", "Technical/Engineering course", "Family income &le; ₹8 Lakhs"], fails };
+        }
+      },
+      {
+        id: "saksham-pwd",
+        name: "AICTE Saksham Scholarship Scheme for Specially-Abled",
+        provider: "All India Council for Technical Education (AICTE)",
+        tag: "Technical",
+        categoryType: "Organisational",
+        benefitDisplay: "₹50,000 per year of study",
+        benefitAmount: 50000,
+        portalUrl: "https://www.aicte-india.org/",
+        portalName: "AICTE Portal / NSP",
+        summary: "Financial support for differently-abled students having not less than 40% disability to pursue technical degrees and diplomas.",
+        documents: ["Disability Certificate (min 40% issued by competent medical authority)", "AICTE College Admission Proof", "Income Certificate", "Marksheet"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (!s.isPwd) {
+            fails.push("Student must be a Person with Benchmark Disability (PwD &ge; 40%)");
+          }
+          if (!["Undergraduate", "Diploma"].includes(s.level) || (s.stream !== "Engineering" && s.level !== "Diploma")) {
+            fails.push("Must be pursuing Technical Degree / Diploma in an AICTE approved college");
+          }
+          if (s.income > 800000) {
+            fails.push("Annual family income must not exceed ₹8,00,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["PwD &ge; 40% certified", "Technical Degree/Diploma course", "Income &le; ₹8 Lakhs"], fails };
+        }
+      },
+      {
+        id: "begum-hazrat",
+        name: "Begum Hazrat Mahal National Scholarship for Minority Girls",
+        provider: "Maulana Azad Education Foundation (Ministry of Minority Affairs)",
+        tag: "Girls",
+        categoryType: "Aid",
+        benefitDisplay: "₹5,000 to ₹6,000 / year",
+        benefitAmount: 6000,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "National Scholarship Portal (NSP)",
+        summary: "Empowering meritorious girl students belonging to notified minority communities (Muslims, Christians, Sikhs, Buddhists, Jains, Parsis).",
+        documents: ["Minority Community Certificate / Self-Declaration", "Previous Marksheet (&ge; 50%)", "Income Certificate (< 2 Lakhs)", "School Verification Letter"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.gender !== "Female") {
+            fails.push("Exclusively for female students");
+          }
+          if (!["Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Parsi"].includes(s.religion)) {
+            fails.push("Must belong to a notified Minority community");
+          }
+          if (!["Class 9-10", "Class 11-12"].includes(s.level)) {
+            fails.push("For school students in Classes 9th, 10th, 11th, or 12th");
+          }
+          if (s.marks < 50) {
+            fails.push("Minimum 50% marks in the qualifying examination required");
+          }
+          if (s.income > 200000) {
+            fails.push("Annual family income must be under ₹2,00,000");
+          }
+          return { eligible: fails.length === 0, reasons: ["Minority girl student", "Secondary/Higher secondary school", "Marks &ge; 50%"], fails };
+        }
+      },
+      {
+        id: "karnataka-ssp",
+        name: "Karnataka State Scholarship Portal (SSP) Post-Matric Scheme",
+        provider: "Social Welfare & Backward Classes Welfare Dept, Govt of Karnataka",
+        tag: "State",
+        categoryType: "Official Bond",
+        benefitDisplay: "Full Fee Reimbursement + Vidyasiri Food/Hostel ₹1,500/mo",
+        benefitAmount: 32000,
+        portalUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        portalName: "Karnataka SSP Portal",
+        summary: "Integrated portal providing fee concession, maintenance allowance, and hostel assistance for eligible domicile students of Karnataka.",
+        documents: ["Karnataka RD / Caste & Income Certificate", "SSLC / PUC Registration Number", "College E-Attestation", "Aadhaar Card", "Bank Passbook"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.state !== "Karnataka") {
+            fails.push("Student must be a domicile resident of Karnataka");
+          }
+          if (["Class 9-10"].includes(s.level)) {
+            fails.push("This scheme is for Post-Matric studies (PUC, Diploma, Degree, PG, PhD)");
+          }
+          let limit = (s.category === "SC" || s.category === "ST") ? 250000 : 200000;
+          if (s.income > limit) {
+            fails.push(`Family income must be within ₹${limit.toLocaleString('en-IN')} for your category`);
+          }
+          return { eligible: fails.length === 0, reasons: ["Karnataka Domicile", "Post-Matric enrollment", "Income within state norms"], fails };
+        }
+      },
+      {
+        id: "inspire-dst",
+        name: "INSPIRE Scholarship for Higher Education (SHE)",
+        provider: "Department of Science & Technology (DST, Govt of India)",
+        tag: "Technical",
+        categoryType: "Research",
+        benefitDisplay: "₹80,000 per year (Scholarship + Mentorship Grant)",
+        benefitAmount: 80000,
+        portalUrl: "https://online-inspire.gov.in/",
+        portalName: "DST INSPIRE Portal",
+        summary: "Attracts meritorious youth to study natural and basic sciences (B.Sc., B.S., Int. M.Sc.) with generous direct stipends.",
+        documents: ["Class 12th Board Marksheet (Top 1% Cut-off)", "College Admission Letter in Basic Sciences", "Endorsement Certificate from Principal", "SBI Bank Account"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.stream !== "Pure Science") {
+            fails.push("Must be pursuing Natural & Pure Basic Sciences (Physics, Chemistry, Maths, Biology, etc.)");
+          }
+          if (!["Undergraduate", "Postgraduate"].includes(s.level)) {
+            fails.push("For students enrolled in B.Sc, B.S., or Integrated M.Sc.");
+          }
+          if (s.marks < 85) {
+            fails.push("Requires top 1% cut-off in 12th State/Central Board exam (typically &ge; 85%)");
+          }
+          return { eligible: fails.length === 0, reasons: ["Pure Basic Sciences stream", "Merit cut-off &ge; 85%", "UG/Integrated PG enrolled"], fails };
+        }
+      },
+      {
+        id: "global-schdent-grant",
+        name: "Schdent International Bright Student Fellowship",
+        provider: "Schdent Global Education Alliance & Partner Universities",
+        tag: "Central",
+        categoryType: "International",
+        benefitDisplay: "$5,000 to $12,000 Tuition Credit",
+        benefitAmount: 95000,
+        portalUrl: "#",
+        portalName: "Schdent International Partner Network",
+        summary: "Open to international scholars with high potential pursuing undergraduate or research programs globally.",
+        documents: ["Academic Transcripts", "Statement of Purpose", "Recommendation Letter", "English Proficiency Test (IELTS/TOEFL or College Bonafide)"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.marks < 75) {
+            fails.push("Requires minimum 75% aggregate in previous qualifications");
+          }
+          return { eligible: fails.length === 0, reasons: ["Merit &ge; 75%", "Open globally across all disciplines"], fails };
+        }
+      },
+      {
+        id: "hdfc-badhte-kadam",
+        name: "Need-Based Education Crisis Scholarship (Corporate & NGO Grant)",
+        provider: "National CSR & Educational Trust Initiative",
+        tag: "Central",
+        categoryType: "Private",
+        benefitDisplay: "₹18,000 to ₹50,000 / year",
+        benefitAmount: 35000,
+        portalUrl: "https://www.buddy4study.com/",
+        portalName: "National Scholarship / CSR Portal",
+        summary: "Open to students across all categories facing low family income or unexpected personal financial crisis to prevent drop-outs.",
+        documents: ["Current Year Fee Receipt", "Salary Slip / Income Certificate (< 6 Lakhs)", "Previous Marksheet (&ge; 55%)", "Crisis / Hardship Document if any"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.income > 600000) {
+            fails.push("Annual family income must be under ₹6,00,000");
+          }
+          if (s.marks < 55) {
+            fails.push("Requires minimum 55% marks in previous qualifying exam");
+          }
+          return { eligible: fails.length === 0, reasons: ["Open to all categories (General/OBC/SC/ST)", "Income &le; ₹6 Lakhs", "Marks &ge; 55%"], fails };
+        }
+      },
+      {
+        id: "ugc-single-girl",
+        name: "PG Indira Gandhi Scholarship for Single Girl Child",
+        provider: "University Grants Commission (UGC)",
+        tag: "Girls",
+        categoryType: "Official Bond",
+        benefitDisplay: "₹36,200 per year (for 2 years)",
+        benefitAmount: 36200,
+        portalUrl: "https://scholarships.gov.in/",
+        portalName: "National Scholarship Portal (UGC)",
+        summary: "To compensate direct costs of higher education especially for girls who happen to be the only child in their family.",
+        documents: ["Affidavit on Rs. 50 Stamp Paper for Single Girl Child", "Master's Degree Admission Proof", "Age Proof (< 30 Years)", "Aadhaar Card"],
+        checkEligibility: (s) => {
+          let fails = [];
+          if (s.gender !== "Female") {
+            fails.push("Applicable strictly for female candidates");
+          }
+          if (!s.isSingleGirl) {
+            fails.push("Must be the single girl child of the family (no brother or sister)");
+          }
+          if (s.level !== "Postgraduate") {
+            fails.push("Must be enrolled in 1st year of regular Master's Degree program");
+          }
+          if (s.age > 30) {
+            fails.push("Candidate age must be below 30 years at the time of admission");
+          }
+          return { eligible: fails.length === 0, reasons: ["Single girl child verified", "Enrolled in PG Master's degree", "Age < 30 years"], fails };
+        }
+      }
+    ];
+
+    let evaluatedResults = {
+      eligible: [],
+      ineligible: [],
+      student: {}
+    };
+
+    // -----------------------------------------------------------
+    // FORM HELPERS & SYNC
+    // -----------------------------------------------------------
+    function syncMarks(val) {
+      document.getElementById('marks').value = val;
+      document.getElementById('marksDisplay').innerText = val + '%';
+    }
+
+    function syncMarksFromInput(val) {
+      if (val >= 0 && val <= 100) {
+        document.getElementById('marksSlider').value = val;
+        document.getElementById('marksDisplay').innerText = val + '%';
+      }
+    }
+
+    function setIncome(amount) {
+      document.getElementById('income').value = amount;
+      updateIncomeBadge(amount);
+    }
+
+    function updateIncomeBadge(amount) {
+      const num = Number(amount) || 0;
+      document.getElementById('incomeBadge').innerText = '₹ ' + num.toLocaleString('en-IN') + ' / yr';
+    }
+
+    function handleCourseStream() {
+      const level = document.getElementById('level').value;
+      const streamSelect = document.getElementById('stream');
+      if (level === 'Class 9-10' || level === 'Class 11-12') {
+        streamSelect.value = 'General';
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('scholarshipForm').reset();
+      syncMarks(78);
+      setIncome(200000);
+      document.getElementById('resultsContainer').classList.add('hidden');
+      document.getElementById('initialState').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------
+    // PREFILL DEMO SAMPLES
+    // -----------------------------------------------------------
+    function prefillSample(type) {
+      if (type === 'girlsEng') {
+        document.getElementById('name').value = "Arpitha Gowda";
+        document.getElementById('gender').value = "Female";
+        document.getElementById('age').value = "20";
+        document.getElementById('state').value = "Karnataka";
+        document.getElementById('category').value = "OBC";
+        document.getElementById('religion').value = "Hindu";
+        document.getElementById('isPwd').checked = false;
+        document.getElementById('isSingleGirl').checked = true;
+        document.getElementById('isArmedForces').checked = false;
+        document.getElementById('isOrphan').checked = false;
+        document.getElementById('level').value = "Undergraduate";
+        document.getElementById('stream').value = "Engineering";
+        syncMarks(84);
+        setIncome(220000);
+      } else if (type === 'scCollege') {
+        document.getElementById('name').value = "Kiran Kumar";
+        document.getElementById('gender').value = "Male";
+        document.getElementById('age').value = "21";
+        document.getElementById('state').value = "Karnataka";
+        document.getElementById('category').value = "SC";
+        document.getElementById('religion').value = "Hindu";
+        document.getElementById('isPwd').checked = false;
+        document.getElementById('isSingleGirl').checked = false;
+        document.getElementById('isArmedForces').checked = false;
+        document.getElementById('isOrphan').checked = false;
+        document.getElementById('level').value = "Undergraduate";
+        document.getElementById('stream').value = "Pure Science";
+        syncMarks(86);
+        setIncome(180000);
+      }
+      evaluateEligibility();
+    }
+
+    // -----------------------------------------------------------
+    // CATEGORY CLICK FILTER
+    // -----------------------------------------------------------
+    function filterByCategory(cat) {
+      // Smooth scroll to checker
+      document.getElementById('checker-section').scrollIntoView({ behavior: 'smooth' });
+      // If results already evaluated, filter
+      if (evaluatedResults.eligible.length > 0) {
+        const filtered = evaluatedResults.eligible.filter(s => s.categoryType === cat);
+        renderSchemeCards(filtered.length > 0 ? filtered : evaluatedResults.eligible);
+      } else {
+        // Auto-run evaluation
+        evaluateEligibility();
+      }
+    }
+
+    // -----------------------------------------------------------
+    // EVALUATE ELIGIBILITY ENGINE
+    // -----------------------------------------------------------
+    function evaluateEligibility() {
+      const student = {
+        name: document.getElementById('name').value.trim() || 'Student',
+        gender: document.getElementById('gender').value || 'Female',
+        age: Number(document.getElementById('age').value) || 19,
+        state: document.getElementById('state').value || 'Karnataka',
+        category: document.getElementById('category').value || 'OBC',
+        religion: document.getElementById('religion').value || 'Hindu',
+        isPwd: document.getElementById('isPwd').checked,
+        isSingleGirl: document.getElementById('isSingleGirl').checked,
+        isArmedForces: document.getElementById('isArmedForces').checked,
+        isOrphan: document.getElementById('isOrphan').checked,
+        level: document.getElementById('level').value || 'Undergraduate',
+        stream: document.getElementById('stream').value || 'Engineering',
+        marks: parseFloat(document.getElementById('marks').value) || 78,
+        income: Number(document.getElementById('income').value) || 200000
+      };
+
+      const eligibleList = [];
+      const ineligibleList = [];
+
+      SCHOLARSHIPS_DB.forEach(scheme => {
+        const check = scheme.checkEligibility(student);
+        if (check.eligible) {
+          eligibleList.push({
+            ...scheme,
+            matchReasons: check.reasons
+          });
+        } else {
+          ineligibleList.push({
+            ...scheme,
+            unmetReasons: check.fails
+          });
+        }
+      });
+
+      // Sort eligible list by benefit amount descending
+      eligibleList.sort((a, b) => b.benefitAmount - a.benefitAmount);
+
+      evaluatedResults = {
+        eligible: eligibleList,
+        ineligible: ineligibleList,
+        student: student
+      };
+
+      renderResultsUI();
+    }
+
+    // -----------------------------------------------------------
+    // RENDER UI RESULTS
+    // -----------------------------------------------------------
+    function renderResultsUI() {
+      const { eligible, ineligible, student } = evaluatedResults;
+
+      document.getElementById('initialState').classList.add('hidden');
+      const container = document.getElementById('resultsContainer');
+      container.classList.remove('hidden');
+
+      document.getElementById('resultCandidateName').innerText = `Eligible Schemes for ${student.name}`;
+      
+      const metaContainer = document.getElementById('resultMetaBadges');
+      metaContainer.innerHTML = `
+        <span class="bg-indigo-900/50 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold border border-indigo-400/30">${student.category}</span>
+        <span class="bg-indigo-900/50 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold border border-indigo-400/30">${student.level}</span>
+        <span class="bg-indigo-900/50 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold border border-indigo-400/30">${student.marks}% Marks</span>
+        <span class="bg-indigo-900/50 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold border border-indigo-400/30">Income: ₹${student.income.toLocaleString('en-IN')}</span>
+      `;
+
+      document.getElementById('eligibleCount').innerText = eligible.length;
+      document.getElementById('pillAll').innerText = eligible.length;
+
+      const totalPotential = eligible.reduce((acc, curr) => acc + (curr.benefitAmount || 0), 0);
+      document.getElementById('maxBenefit').innerText = '₹ ' + totalPotential.toLocaleString('en-IN') + '/yr';
+
+      renderSchemeCards(eligible);
+      renderIneligibleCards(ineligible);
+
+      lucide.createIcons();
+
+      if (window.innerWidth < 1024) {
+        container.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderSchemeCards(schemes) {
+      const listElement = document.getElementById('schemesList');
+      listElement.innerHTML = '';
+
+      if (schemes.length === 0) {
+        listElement.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-card">
+            <div class="h-12 w-12 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+              <i data-lucide="alert-circle" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-800">No Direct Schemes Matched Your Current Filters</h4>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              Try adjusting your category, annual income, or view the "Schemes You Do Not Qualify For" accordion below.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      schemes.forEach(scheme => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card hover:shadow-card-hover transition-all duration-300 relative overflow-hidden group card-shadow";
+
+        const tagColors = {
+          Central: "bg-indigo-50 text-[#5444ca] border-indigo-200",
+          State: "bg-purple-50 text-purple-700 border-purple-200",
+          Girls: "bg-rose-50 text-rose-700 border-rose-200",
+          Technical: "bg-emerald-50 text-emerald-700 border-emerald-200"
+        };
+        const badgeClass = tagColors[scheme.tag] || "bg-slate-100 text-slate-700 border-slate-200";
+
+        const reasonsHtml = scheme.matchReasons.map(r => `
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+            <i data-lucide="check" class="w-3 h-3 text-emerald-600"></i> ${r}
+          </span>
+        `).join('');
+
+        const docsHtml = scheme.documents.map(d => `
+          <li class="flex items-start gap-1.5 text-xs text-slate-600">
+            <i data-lucide="file-check" class="w-3.5 h-3.5 text-schdent-purple mt-0.5 shrink-0"></i>
+            <span>${d}</span>
+          </li>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                ${scheme.tag} Scheme
+              </span>
+              <span class="text-xs text-slate-400 font-medium">${scheme.provider}</span>
+            </div>
+            
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block font-medium">Estimated Award</span>
+              <span class="text-sm sm:text-base font-extrabold text-schdent-orange bg-schdent-orange-light px-2.5 py-1 rounded-xl border border-orange-200 inline-block font-mono">
+                ${scheme.benefitDisplay}
+              </span>
+            </div>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-heading font-bold text-slate-900 leading-snug group-hover:text-schdent-purple transition-colors">
+            ${scheme.name}
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            ${scheme.summary}
+          </p>
+
+          <div class="mt-3.5 pt-3 border-t border-slate-100">
+            <span class="text-xs font-bold text-slate-700 block mb-1.5">Why you are eligible:</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${reasonsHtml}
+            </div>
+          </div>
+
+          <details class="mt-3.5 bg-slate-50/80 rounded-xl p-3 border border-slate-100 text-xs">
+            <summary class="font-semibold text-slate-700 cursor-pointer flex items-center justify-between select-none">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="folder" class="w-3.5 h-3.5 text-schdent-purple"></i> Required Documents Checklist (${scheme.documents.length})
+              </span>
+              <span class="text-schdent-purple text-[11px] font-semibold underline">View Details</span>
+            </summary>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5 pt-2 border-t border-slate-200/60">
+              ${docsHtml}
+            </ul>
+          </details>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between no-print">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1">
+              <i data-lucide="globe" class="w-3.5 h-3.5"></i> Portal: <strong class="text-slate-700 font-semibold">${scheme.portalName}</strong>
+            </span>
+            <a 
+              href="${scheme.portalUrl}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-schdent-purple hover:bg-schdent-purple-hover px-4 py-2 rounded-xl shadow-btn-purple transition"
+            >
+              <span>Apply on Official Portal</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        `;
+
+        listElement.appendChild(card);
+      });
+    }
+
+    function renderIneligibleCards(schemes) {
+      const container = document.getElementById('ineligibleList');
+      container.innerHTML = '';
+
+      if (schemes.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 italic">Congratulations! You qualified for all schemes in our database.</p>`;
+        return;
+      }
+
+      schemes.forEach(scheme => {
+        const item = document.createElement('div');
+        item.className = "p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs";
+
+        const missesHtml = scheme.unmetReasons.map(m => `
+          <li class="flex items-start gap-1.5 text-rose-600 font-medium">
+            <i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+            <span>${m}</span>
+          </li>
+        `).join('');
+
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <h5 class="font-bold text-slate-800 text-sm">${scheme.name}</h5>
+            <span class="text-[10px] uppercase font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded">${scheme.tag}</span>
+          </div>
+          <div class="mt-2 text-slate-600">
+            <span class="text-[11px] font-semibold text-slate-500 block mb-1">Unmet criteria:</span>
+            <ul class="space-y-1">
+              ${missesHtml}
+            </ul>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // -----------------------------------------------------------
+    // FILTER & SEARCH LOGIC
+    // -----------------------------------------------------------
+    function filterSchemes(tag) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === tag) {
+          btn.className = "filter-btn active px-3 py-1.5 rounded-lg bg-schdent-purple text-white transition";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+        }
+      });
+
+      const { eligible } = evaluatedResults;
+      if (tag === 'all') {
+        renderSchemeCards(eligible);
+      } else {
+        const filtered = eligible.filter(s => s.tag === tag);
+        renderSchemeCards(filtered);
+      }
+      lucide.createIcons();
+    }
+
+    function searchSchemes(keyword) {
+      const q = keyword.toLowerCase().trim();
+      const { eligible } = evaluatedResults;
+      if (!q) {
+        renderSchemeCards(eligible);
+      } else {
+        const filtered = eligible.filter(s => 
+          s.name.toLowerCase().includes(q) || 
+          s.summary.toLowerCase().includes(q) || 
+          s.provider.toLowerCase().includes(q)
+        );
+        renderSchemeCards(filtered);
+      }
+      lucide.createIcons();
+    }
+
+    function toggleIneligibleSection() {
+      const section = document.getElementById('ineligibleList');
+      const chevron = document.getElementById('ineligibleChevron');
+      const isHidden = section.classList.contains('hidden');
+
+      if (isHidden) {
+        section.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        section.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // -----------------------------------------------------------
+    // MODAL DIALOGS
+    // -----------------------------------------------------------
+    function openSubmissionGuide() {
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+
+    function openAuthModal(type) {
+      if (window.SchdentAuth && window.SchdentAuth.signInWithGoogle) {
+        window.SchdentAuth.signInWithGoogle().catch(() => {});
+      } else {
+        const modal = document.getElementById('authModal');
+        if (modal) modal.classList.remove('hidden');
+      }
+    }
+
+    function openVideoModal() {
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function handleNewsletter() {
+      const email = document.getElementById('newsletterEmail').value;
+      if (email) {
+        document.getElementById('newsletterSuccess').classList.remove('hidden');
+        document.getElementById('newsletterEmail').value = '';
+      }
+    }
+
+    // -----------------------------------------------------------
+    // INITIALIZATION ON DOM READY
+    // -----------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      // Optional initial calculation for demonstration
+      prefillSample('girlsEng');
+    });
+  </script>
+
+  <!-- Common Script File -->
+  <script src="script.js" defer></script>
+  <!-- Firebase Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>

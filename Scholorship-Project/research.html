@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Scholarships - Ph.D. & Doctoral Fellowships | Schdent</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Common Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            schdent: {
+              orange: '#e59841',
+              'orange-hover': '#d4862f',
+              'orange-light': '#fef7ee',
+              purple: '#5444ca',
+              'purple-hover': '#4737b8',
+              'purple-light': '#f0edff',
+              'purple-soft': '#f7f6fe',
+              dark: '#1e2330',
+              muted: '#697488'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#fbfcff] text-slate-800 font-sans antialiased selection:bg-[#f0edff] selection:text-[#5444ca]">
+
+  <!-- Top Ambient Dot Grids -->
+  <div class="absolute top-8 left-4 w-28 h-28 dot-pattern opacity-60 pointer-events-none -z-10 hidden sm:block"></div>
+  <div class="absolute top-12 right-6 w-36 h-36 dot-pattern opacity-50 pointer-events-none -z-10 hidden md:block"></div>
+
+  <!-- ================= UNIVERSAL NAVIGATION BAR ================= -->
+  <header class="schdent-navbar sticky top-0 z-50 bg-[#fbfcff]/90 backdrop-blur-md border-b border-slate-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="schdent-logo flex items-center gap-2 group">
+        <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 group-hover:text-schdent-purple transition-colors">
+          Schdent
+        </span>
+        <span class="schdent-logo-dot w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="index.html" class="hover:text-schdent-purple transition-colors">Home</a>
+        <a href="index.html#participants" class="hover:text-schdent-purple transition-colors">Participants</a>
+        <a href="index.html#categories" class="text-schdent-purple font-bold transition-colors">Category</a>
+        <a href="index.html#checker-section" class="hover:text-schdent-purple transition-colors flex items-center gap-1.5">
+          <span>Eligibility Portal</span>
+          <span class="bg-schdent-orange-light text-schdent-orange text-[10px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+        </a>
+        <a href="index.html#about" class="hover:text-schdent-purple transition-colors">About Us</a>
+        <a href="index.html#contact" class="hover:text-schdent-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons (Dynamic Auth & Guest Mode) -->
+      <div id="headerAuthContainer" class="hidden md:flex items-center gap-3">
+        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full border border-slate-200/60 hidden sm:inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Guest
+        </span>
+        <button 
+          onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" 
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Login with Google</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn md:hidden text-slate-700 p-2" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer md:hidden">
+    <a href="index.html">Home</a>
+    <a href="index.html#participants">Participants</a>
+    <a href="index.html#categories" class="text-schdent-purple font-bold">Category</a>
+    <a href="index.html#checker-section">Eligibility Portal</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="pt-4 flex flex-col gap-2">
+      <button onclick="openAuthModal('login')" class="w-full text-center py-2.5 rounded-xl border border-slate-200 font-bold text-sm">Login</button>
+      <button onclick="openAuthModal('signup')" class="w-full text-center py-2.5 rounded-xl bg-schdent-orange text-white font-bold text-sm">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY HERO HEADER ================= -->
+  <section class="category-page-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#categories">Categories</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-800 font-bold">Research Scholarships</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <span class="category-tag-kicker">INNOVATION & DISCOVERY TRACK</span>
+          <h1 class="category-page-title text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900">
+            Research Scholarships
+          </h1>
+          <p class="category-page-subtitle text-base sm:text-lg text-slate-600 mt-2">
+            Funding the next generation of scientific discoveries, technological patents, and doctoral thesis work. Offers generous monthly stipends (up to ₹70,000–₹80,000/month), annual research contingency grants, and laboratory equipment funding.
+          </p>
+
+          <!-- Quick Highlight Badges -->
+          <div class="flex flex-wrap gap-2.5 mt-5">
+            <span class="badge-tag badge-purple"><i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Doctoral & Postdoctoral Grants</span>
+            <span class="badge-tag badge-orange"><i data-lucide="award" class="w-3.5 h-3.5"></i> Monthly Stipends up to ₹80,000</span>
+            <span class="badge-tag badge-emerald"><i data-lucide="file-badge" class="w-3.5 h-3.5"></i> Annual Contingency & Travel Grants</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center shadow-lg shadow-indigo-500/10 border-2 border-indigo-100">
+            <i data-lucide="flask-conical" class="w-12 h-12 stroke-[2]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="filter-search-toolbar">
+        <div class="filter-pills-row">
+          <button class="filter-pill-btn active" data-filter="all">All Research (<span id="activeResultsCount">5</span>)</button>
+          <button class="filter-pill-btn" data-filter="National">National Fellowships (PMRF/JRF)</button>
+          <button class="filter-pill-btn" data-filter="Science">Sciences & DST</button>
+          <button class="filter-pill-btn" data-filter="Medical">Medical & ICMR</button>
+        </div>
+
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <input 
+            type="text" 
+            id="scholarshipSearchInput" 
+            class="search-input-box" 
+            placeholder="Search fellowships, JRF, PMRF..." 
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FELLOWSHIPS OVERVIEW SECTION ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10 text-center max-w-2xl mx-auto">
+        <span class="section-kicker">FELLOWSHIP TIERS</span>
+        <h2 class="section-title">Research Funding Spectrum</h2>
+        <p class="section-subtitle mx-auto">Research fellowships are structured to sustain full-time investigators without financial anxiety throughout their Ph.D. journey.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-bold text-schdent-purple uppercase tracking-wider block mb-1">Tier 1: Junior Research Fellow</span>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">JRF Fellowship (Years 1-2)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Monthly stipend of ₹37,000 + House Rent Allowance (8% to 27% HRA based on city tier) plus ₹20,000 annual contingency for journals and consumables.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-orange-light text-schdent-orange flex items-center justify-center mb-4">
+            <i data-lucide="trending-up" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-bold text-schdent-orange uppercase tracking-wider block mb-1">Tier 2: Senior Research Fellow</span>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">SRF Promotion (Years 3-5)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Upon successful committee review, stipend upgrades to ₹42,000/month + HRA with dedicated international conference travel grants.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">Premier Tier: PMRF</span>
+          <h3 class="text-lg font-heading font-bold text-slate-900 mb-2">Prime Minister's Research Fellow</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ₹70,000/mo (Years 1-2), ₹75,000/mo (Year 3), and ₹80,000/mo (Years 4-5) plus ₹2,00,000 annual research contingency grant.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ELIGIBILITY & DOCUMENT CHECKLIST ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <div class="lg:col-span-6 space-y-5">
+          <span class="section-kicker">QUALIFICATION BENCHMARKS</span>
+          <h2 class="section-title">Academic & Eligibility Criteria</h2>
+          <p class="section-subtitle">Doctoral candidates must meet stringent national competitive exam cutoffs and academic requirements:</p>
+
+          <div class="space-y-3 pt-2">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-schdent-purple flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">National Exam Qualification (CSIR / UGC-NET / GATE)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Valid scorecard in CSIR-UGC NET JRF, GATE (high percentile), ICMR-JRF, or DBT-BET.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 text-schdent-orange flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Master's Degree Marks Standard</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Minimum 55% marks (or 6.0 CGPA on 10-point scale) in Master's degree (50% for SC/ST/PwD candidates).</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="building" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Recognized Research Institute Enrolment</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Registered in an approved Ph.D. program in Central/State Universities, IITs, IISc, IISERs, or CSIR Laboratories.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Required Documents Checklist -->
+        <div class="lg:col-span-6 bg-white p-7 rounded-2xl border border-slate-200 shadow-card">
+          <span class="section-kicker">RESEARCH DOSSIER</span>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-4">Required Documents Checklist</h3>
+          <p class="text-xs text-slate-500 mb-5">Prepare verified digital copies of the following research credentials:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Valid CSIR / UGC-NET / GATE Scorecard</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Detailed Research Proposal (3-5 pages)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Master's & Bachelor's Transcripts</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Guide & Department Head Endorsement</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Institutional Joining Report Form</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Aadhaar Linked Canara / SBI Bank Details</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCHOLARSHIP LISTINGS ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10">
+        <span class="section-kicker">PRESTIGIOUS FELLOWSHIPS</span>
+        <h2 class="section-title">Verified Research Scholarship Listings</h2>
+        <p class="section-subtitle">Click "Apply Now" to access verified national fellowship portals and institutional registration guidelines:</p>
+      </div>
+
+      <div id="scholarshipsListingContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Scheme 1: Prime Minister's Research Fellowship (PMRF) -->
+        <div class="scholarship-card scholarship-card-item" data-tag="National">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">Apex National Fellowship</span>
+              <span class="scholarship-amount-badge">₹70,000 - ₹80,000 / mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Prime Minister's Research Fellowship (PMRF)</h3>
+            <div class="scholarship-provider">Offered by: Ministry of Education, Govt of India</div>
+            <p class="scholarship-desc">
+              Designed for improving the quality of research in higher educational institutions in India. Open to scholars admitted to IITs, IISc, and IISERs.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Direct entry (CGPA &ge; 8.0) or Lateral entry channel</span></li>
+              <li><i data-lucide="check"></i> <span>₹70k/mo (Y1-2), ₹75k (Y3), ₹80k (Y4-5)</span></li>
+              <li><i data-lucide="check"></i> <span>₹2 Lakhs/yr research contingency grant</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">MoE Apex Program</span>
+            <button 
+              onclick="handleApplyNow('Prime Minister\'s Research Fellowship (PMRF)', 'https://www.pmrf.in/', 'Ministry of Education')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 2: CSIR-UGC NET Junior Research Fellowship (JRF) -->
+        <div class="scholarship-card scholarship-card-item" data-tag="National">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">National JRF</span>
+              <span class="scholarship-amount-badge">₹37,000 / mo + HRA</span>
+            </div>
+
+            <h3 class="scholarship-title">CSIR-UGC Junior Research Fellowship (JRF)</h3>
+            <div class="scholarship-provider">Offered by: Council of Scientific and Industrial Research</div>
+            <p class="scholarship-desc">
+              Premier fellowship for Ph.D. scholars in Chemical, Earth, Life, Mathematical, and Physical Sciences across Indian universities.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Qualified CSIR-UGC NET for JRF</span></li>
+              <li><i data-lucide="check"></i> <span>₹37,000/mo (JRF 2 yrs) &rarr; ₹42,000/mo (SRF 3 yrs)</span></li>
+              <li><i data-lucide="check"></i> <span>Annual contingency grant of ₹20,000</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">CSIR National Portal</span>
+            <button 
+              onclick="handleApplyNow('CSIR-UGC Junior Research Fellowship (JRF)', 'https://csirnet.nta.ac.in/', 'Council of Scientific & Industrial Research')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 3: DST INSPIRE Fellowship for Ph.D. -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Science">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">DST Science</span>
+              <span class="scholarship-amount-badge">₹37,000 / mo + HRA</span>
+            </div>
+
+            <h3 class="scholarship-title">DST INSPIRE Doctoral Research Fellowship</h3>
+            <div class="scholarship-provider">Offered by: Department of Science & Technology (GoI)</div>
+            <p class="scholarship-desc">
+              Encouraging University 1st Rank holders in Basic and Applied Sciences to carry out full-time doctoral research without taking entrance exams.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>1st Rank in Post-Graduate exam or INSPIRE Scholar (&ge; 70%)</span></li>
+              <li><i data-lucide="check"></i> <span>Tenure up to 5 years towards completion of Ph.D.</span></li>
+              <li><i data-lucide="check"></i> <span>Annual contingency of ₹20,000 directly disbursed</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">DST INSPIRE Portal</span>
+            <button 
+              onclick="handleApplyNow('DST INSPIRE Doctoral Research Fellowship', 'https://online-inspire.gov.in/', 'Department of Science & Technology')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 4: ICMR Junior Research Fellowship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Medical">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">Biomedical Sciences</span>
+              <span class="scholarship-amount-badge">₹37,000 / mo + HRA</span>
+            </div>
+
+            <h3 class="scholarship-title">ICMR Junior Research Fellowship in Biomedical</h3>
+            <div class="scholarship-provider">Offered by: Indian Council of Medical Research (ICMR)</div>
+            <p class="scholarship-desc">
+              Dedicated to medical and life sciences graduates working on immunology, epidemiology, pharmacology, genetics, and clinical healthcare research.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>M.Sc. / M.A. in Life Sciences / Social Sciences or MBBS</span></li>
+              <li><i data-lucide="check"></i> <span>Qualified National ICMR-JRF Examination</span></li>
+              <li><i data-lucide="check"></i> <span>₹20,000 annual contingency for lab chemicals/supplies</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">ICMR National Portal</span>
+            <button 
+              onclick="handleApplyNow('ICMR Junior Research Fellowship in Biomedical', 'https://main.icmr.nic.in/', 'Indian Council of Medical Research')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 5: TIFR Research Fellowship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Science">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">Premier Institute</span>
+              <span class="scholarship-amount-badge">₹35,000 - ₹40,000 / mo</span>
+            </div>
+
+            <h3 class="scholarship-title">Tata Institute of Fundamental Research (TIFR) Fellowship</h3>
+            <div class="scholarship-provider">Offered by: TIFR (Department of Atomic Energy)</div>
+            <p class="scholarship-desc">
+              Fellowships for integrated M.Sc.-Ph.D. and direct Ph.D. scholars in Physics, Chemistry, Biology, Mathematics, and Computer Sciences.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Admission via GS (Graduate Studies) Exam / JEST / GATE</span></li>
+              <li><i data-lucide="check"></i> <span>Full campus hostel accommodation provided</span></li>
+              <li><i data-lucide="check"></i> <span>Substantial book and travel contingency grants</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">TIFR / DAE Track</span>
+            <button 
+              onclick="handleApplyNow('Tata Institute of Fundamental Research (TIFR) Fellowship', 'https://www.tifr.res.in/', 'TIFR Mumbai')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResultsFoundState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center mt-6">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-800">No Research Fellowships Match Your Search</h4>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+          Try searching for "PMRF", "JRF", "CSIR", "INSPIRE", or "ICMR".
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE OTHER CATEGORIES ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="section-kicker">SWITCH TRACK</span>
+        <h2 class="section-title">Explore Other Scholarship Categories</h2>
+        <p class="section-subtitle mx-auto">Discover additional scholarships tailored for corporate CSR, international grants, and official government bonds.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="private.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Private</h4>
+          <span class="category-card-subtitle">Corporate & Trusts</span>
+        </a>
+        <a href="international.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">International</h4>
+          <span class="category-card-subtitle">Global Grants</span>
+        </a>
+        <a href="organisational.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="network" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Organisational</h4>
+          <span class="category-card-subtitle">NGOs & Foundations</span>
+        </a>
+        <a href="aid.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Aid</h4>
+          <span class="category-card-subtitle">Need-Based Grants</span>
+        </a>
+        <a href="research.html" class="category-card border-2 border-schdent-purple">
+          <div class="category-icon-box" style="background:#5444ca;color:#fff;"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title text-schdent-purple">Research</h4>
+          <span class="category-card-subtitle">Ph.D. & Fellowships</span>
+        </a>
+        <a href="official-bond.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Official Bond</h4>
+          <span class="category-card-subtitle">Govt Direct Service</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <span class="section-kicker">UPDATES</span>
+      <h2 class="text-3xl font-heading font-extrabold text-slate-900">Get Ph.D. & Fellowship Opening Alerts</h2>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">CSIR, UGC, and PMRF cycles run biannually. Enter your email to receive direct syllabus and portal opening reminders.</p>
+      
+      <form id="newsletterForm" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+        <input type="email" id="newsletterEmail" placeholder="scholar@research.ac.in" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-schdent-purple/40" />
+        <button type="submit" class="btn-primary-orange text-sm shrink-0 w-full sm:w-auto">Subscribe</button>
+      </form>
+      <div id="newsletterSuccess" class="hidden text-xs font-bold text-emerald-600">✓ You are subscribed for research fellowship alerts.</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="schdent-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid">
+        <div class="space-y-3">
+          <a href="index.html" class="schdent-logo">
+            <span>Schdent</span>
+            <span class="schdent-logo-dot"></span>
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Free Scholarships For Every Bright Student. Providing educational funding transparency worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Navigation</h5>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#participants">Participants</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#checker-section">Eligibility Portal</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Categories</h5>
+          <ul class="footer-links-list">
+            <li><a href="private.html">Private Scholarships</a></li>
+            <li><a href="international.html">International Grants</a></li>
+            <li><a href="organisational.html">Organisational Fellowships</a></li>
+            <li><a href="aid.html">Need-Based Financial Aid</a></li>
+            <li><a href="official-bond.html">Official Bond Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Doctoral Helpdesk</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Guidance regarding research proposal structuring, guide endorsement letters, or CSIR portal issues.
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-slate-400">
+            <span><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <span class="text-xs font-medium text-slate-600">research@schdent.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Schdent Inc. Built for Students & Educational Advancement. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">CSIR/UGC Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION MODAL ================= -->
+  <div id="applicationModal" class="modal-overlay">
+    <div class="modal-window">
+      <button onclick="closeApplicationModal()" class="modal-close-btn" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="section-kicker">APPLICATION SUBMISSION</span>
+      <h3 id="appModalSchemeTitle" class="text-xl font-heading font-extrabold text-slate-900 mt-1">Scholarship Application</h3>
+      <p id="appModalProvider" class="text-xs text-slate-500 mt-0.5 mb-5">Research Fellowship Partner</p>
+
+      <form id="scholarshipAppForm" onsubmit="return submitScholarshipApplication(event)" class="space-y-3.5">
+        <div class="form-group">
+          <label class="form-label" for="applicantName">Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Arpitha Gowda" class="form-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label class="form-label" for="applicantEmail">Email Address *</label>
+            <input type="email" id="applicantEmail" required placeholder="scholar@univ.edu" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="applicantPhone">Phone Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="+91 98765 43210" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantCourse">Research Field & Proposed Institution *</label>
+          <input type="text" id="applicantCourse" required placeholder="e.g. Ph.D. in Computer Science / IISc" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantIncome">National Exam Qualified (GATE / NET / JEST) *</label>
+          <input type="text" id="applicantIncome" required placeholder="e.g. CSIR NET JRF - Rank 42" class="form-input" />
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="btn-primary-orange w-full">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-window max-w-sm">
+      <button onclick="closeAuthModal()" class="modal-close-btn"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-center mb-5">
+        <h3 id="authTitle" class="text-xl font-heading font-extrabold text-slate-900">Welcome to Schdent</h3>
+        <p id="authSubtitle" class="text-xs text-slate-500 mt-1">Access verified research fellowship applications</p>
+      </div>
+      <form onsubmit="return handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" required placeholder="scholar@univ.edu" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" required placeholder="••••••••" class="form-input" />
+        </div>
+        <button type="submit" class="btn-primary-purple w-full mt-2">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Common Script File -->
+  <script src="script.js" defer></script>
+  <!-- Firebase Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>

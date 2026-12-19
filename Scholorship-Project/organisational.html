@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organisational Scholarships - NGO & Foundation Grants | Schdent</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Common Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            schdent: {
+              orange: '#e59841',
+              'orange-hover': '#d4862f',
+              'orange-light': '#fef7ee',
+              purple: '#5444ca',
+              'purple-hover': '#4737b8',
+              'purple-light': '#f0edff',
+              'purple-soft': '#f7f6fe',
+              dark: '#1e2330',
+              muted: '#697488'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#fbfcff] text-slate-800 font-sans antialiased selection:bg-[#f0edff] selection:text-[#5444ca]">
+
+  <!-- Top Ambient Dot Grids -->
+  <div class="absolute top-8 left-4 w-28 h-28 dot-pattern opacity-60 pointer-events-none -z-10 hidden sm:block"></div>
+  <div class="absolute top-12 right-6 w-36 h-36 dot-pattern opacity-50 pointer-events-none -z-10 hidden md:block"></div>
+
+  <!-- ================= UNIVERSAL NAVIGATION BAR ================= -->
+  <header class="schdent-navbar sticky top-0 z-50 bg-[#fbfcff]/90 backdrop-blur-md border-b border-slate-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="schdent-logo flex items-center gap-2 group">
+        <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 group-hover:text-schdent-purple transition-colors">
+          Schdent
+        </span>
+        <span class="schdent-logo-dot w-2 h-2 rounded-full bg-schdent-orange -ml-1 mt-2"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="index.html" class="hover:text-schdent-purple transition-colors">Home</a>
+        <a href="index.html#participants" class="hover:text-schdent-purple transition-colors">Participants</a>
+        <a href="index.html#categories" class="text-schdent-purple font-bold transition-colors">Category</a>
+        <a href="index.html#checker-section" class="hover:text-schdent-purple transition-colors flex items-center gap-1.5">
+          <span>Eligibility Portal</span>
+          <span class="bg-schdent-orange-light text-schdent-orange text-[10px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+        </a>
+        <a href="index.html#about" class="hover:text-schdent-purple transition-colors">About Us</a>
+        <a href="index.html#contact" class="hover:text-schdent-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons (Dynamic Auth & Guest Mode) -->
+      <div id="headerAuthContainer" class="hidden md:flex items-center gap-3">
+        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-full border border-slate-200/60 hidden sm:inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Guest
+        </span>
+        <button 
+          onclick="window.SchdentAuth && window.SchdentAuth.signInWithGoogle()" 
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Login with Google</span>
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuToggle" class="mobile-menu-btn md:hidden text-slate-700 p-2" aria-label="Toggle navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer md:hidden">
+    <a href="index.html">Home</a>
+    <a href="index.html#participants">Participants</a>
+    <a href="index.html#categories" class="text-schdent-purple font-bold">Category</a>
+    <a href="index.html#checker-section">Eligibility Portal</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="pt-4 flex flex-col gap-2">
+      <button onclick="openAuthModal('login')" class="w-full text-center py-2.5 rounded-xl border border-slate-200 font-bold text-sm">Login</button>
+      <button onclick="openAuthModal('signup')" class="w-full text-center py-2.5 rounded-xl bg-schdent-orange text-white font-bold text-sm">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY HERO HEADER ================= -->
+  <section class="category-page-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb-nav">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#categories">Categories</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-800 font-bold">Organisational Scholarships</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <span class="category-tag-kicker">COMMUNITY & FOUNDATION TRACK</span>
+          <h1 class="category-page-title text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900">
+            Organisational Scholarships
+          </h1>
+          <p class="category-page-subtitle text-base sm:text-lg text-slate-600 mt-2">
+            Non-governmental organisations (NGOs), non-profit charities, and civic foundations offer dedicated scholarship grants to uplift promising students committed to social progress, community leadership, and academic achievement.
+          </p>
+
+          <!-- Quick Highlight Badges -->
+          <div class="flex flex-wrap gap-2.5 mt-5">
+            <span class="badge-tag badge-purple"><i data-lucide="network" class="w-3.5 h-3.5"></i> Non-Profit Educational Trusts</span>
+            <span class="badge-tag badge-orange"><i data-lucide="users" class="w-3.5 h-3.5"></i> Community Leadership Grants</span>
+            <span class="badge-tag badge-emerald"><i data-lucide="heart" class="w-3.5 h-3.5"></i> Social Impact Incentives</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center shadow-lg shadow-indigo-500/10 border-2 border-indigo-100">
+            <i data-lucide="network" class="w-12 h-12 stroke-[2]"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="filter-search-toolbar">
+        <div class="filter-pills-row">
+          <button class="filter-pill-btn active" data-filter="all">All Organisational (<span id="activeResultsCount">5</span>)</button>
+          <button class="filter-pill-btn" data-filter="Foundation">Foundations</button>
+          <button class="filter-pill-btn" data-filter="NGO">NGO Programs</button>
+          <button class="filter-pill-btn" data-filter="Special">Special Community</button>
+        </div>
+
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <input 
+            type="text" 
+            id="scholarshipSearchInput" 
+            class="search-input-box" 
+            placeholder="Search foundation or scheme..." 
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SUB-TYPES: NGO vs FOUNDATION ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10 text-center max-w-2xl mx-auto">
+        <span class="section-kicker">GRANTS ARCHITECTURE</span>
+        <h2 class="section-title">NGO & Foundation Support Programs</h2>
+        <p class="section-subtitle mx-auto">Organisational grants typically focus on holistic student development, combining financial aid with leadership seminars and community outreach.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-purple-light text-schdent-purple flex items-center justify-center mb-4">
+            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-2">Non-Governmental Organisation (NGO) Scholarships</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            NGO programs (such as Rotary, Teach For India, HelpAge, and local youth welfare societies) focus on bridging educational dropouts in rural, semi-urban, and economically backward communities.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Direct reimbursement of annual college registration and exam fees</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Free textbook banks, uniforms, and learning kits</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Focus on first-generation college-goers and rural youth</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-schdent-orange-light text-schdent-orange flex items-center justify-center mb-4">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-2">Philanthropic Educational Foundations</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Established non-profit bodies like Azim Premji Foundation, Aga Khan Foundation, and K.C. Mahindra Education Trust provide substantial multi-year grants for professional, teacher training, and university education.
+          </p>
+          <ul class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Full tuition waivers up to ₹1,00,000 to ₹3,00,000 per academic year</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Exclusive access to student leadership and policy forums</li>
+            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Lifelong alumni network support across India</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ELIGIBILITY & DOCUMENT CHECKLIST ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <div class="lg:col-span-6 space-y-5">
+          <span class="section-kicker">ELIGIBILITY FRAMEWORK</span>
+          <h2 class="section-title">Eligibility Requirements</h2>
+          <p class="section-subtitle">Organisational grants emphasize genuine socio-economic need combined with an authentic passion for educational empowerment:</p>
+
+          <div class="space-y-3 pt-2">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-schdent-purple flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="book-marked" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Enrolled in Recognized Course</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Enrolled in regular undergraduate, diploma, postgraduate, or teacher education degree programs.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 text-schdent-orange flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="users-2" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Annual Family Income Caps</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Gross household income generally under ₹3,50,000 to ₹5,00,000 per annum, with preference for rural or single-parent families.</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-start gap-3 shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Academic Consistency</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Passing previous academic exams with minimum 55% to 65% aggregate, without disciplinary backlogs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Required Documents Checklist -->
+        <div class="lg:col-span-6 bg-white p-7 rounded-2xl border border-slate-200 shadow-card">
+          <span class="section-kicker">APPLICATION REQUIREMENTS</span>
+          <h3 class="text-xl font-heading font-bold text-slate-900 mb-4">Required Documents Checklist</h3>
+          <p class="text-xs text-slate-500 mb-5">Have clear copies of these records ready when completing your online application:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">10th & 12th Board Marksheets</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Tahsildar Income Certificate</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">College Bonafide Certificate</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">College Fee Structure / Slip</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Aadhaar Card / Voter ID</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-schdent-purple shrink-0"></i>
+              <span class="font-medium text-slate-700">Student Bank Passbook Copy</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCHOLARSHIP LISTINGS ================= -->
+  <section class="info-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-10">
+        <span class="section-kicker">ACTIVE FOUNDATION LISTINGS</span>
+        <h2 class="section-title">Verified Organisational Scholarship Listings</h2>
+        <p class="section-subtitle">Click "Apply Now" to access verified portal registration or submit an application dossier:</p>
+      </div>
+
+      <div id="scholarshipsListingContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Scheme 1: Azim Premji Foundation Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Foundation">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">Foundation Track</span>
+              <span class="scholarship-amount-badge">₹30,000 / year</span>
+            </div>
+
+            <h3 class="scholarship-title">Azim Premji Foundation Girl Child Scholarship</h3>
+            <div class="scholarship-provider">Offered by: Azim Premji Philanthropic Initiatives</div>
+            <p class="scholarship-desc">
+              Dedicated to encouraging female scholars from government schools in disadvantaged districts to complete diploma and undergraduate degrees.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Female students enrolled in 1st year regular UG/Diploma</span></li>
+              <li><i data-lucide="check"></i> <span>Passed 10th/12th from a Government school</span></li>
+              <li><i data-lucide="check"></i> <span>Annual family income &le; ₹2.5 Lakhs</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Educational Foundation</span>
+            <button 
+              onclick="handleApplyNow('Azim Premji Foundation Girl Child Scholarship', 'https://azimpremjifoundation.org/', 'Azim Premji Foundation')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 2: K.C. Mahindra All India Talent Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Foundation">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">Trust & Foundation</span>
+              <span class="scholarship-amount-badge">₹10,000 / yr (3 yrs)</span>
+            </div>
+
+            <h3 class="scholarship-title">K.C. Mahindra All India Talent Scholarship (AITS)</h3>
+            <div class="scholarship-provider">Offered by: K.C. Mahindra Education Trust</div>
+            <p class="scholarship-desc">
+              Established in 1995 for polytechnic and vocational diploma students to help young technicians enter skilled technical careers.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Admitted into 1st year recognized Polytechnic Diploma</span></li>
+              <li><i data-lucide="check"></i> <span>Passed 10th / 12th with minimum 60% marks</span></li>
+              <li><i data-lucide="check"></i> <span>Preference given to girls and low-income students</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">National Foundation</span>
+            <button 
+              onclick="handleApplyNow('K.C. Mahindra All India Talent Scholarship (AITS)', 'https://www.kcmet.org/', 'K.C. Mahindra Education Trust')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 3: Rotary Foundation Community Grant -->
+        <div class="scholarship-card scholarship-card-item" data-tag="NGO">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-emerald">NGO Civic Club</span>
+              <span class="scholarship-amount-badge">₹25,000 to ₹50,000</span>
+            </div>
+
+            <h3 class="scholarship-title">Rotary Youth Educational Assistance Grant</h3>
+            <div class="scholarship-provider">Offered by: Rotary International District Welfare Funds</div>
+            <p class="scholarship-desc">
+              Empowering talented local scholars facing genuine economic hardship to complete professional college education.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Enrolled in recognized undergraduate college or vocational institute</span></li>
+              <li><i data-lucide="check"></i> <span>Demonstrated record of community service or civic volunteering</span></li>
+              <li><i data-lucide="check"></i> <span>Local club interview and recommendation</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Civic NGO Trust</span>
+            <button 
+              onclick="handleApplyNow('Rotary Youth Educational Assistance Grant', 'https://www.rotary.org/', 'Rotary International')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 4: Aga Khan Foundation International Scholarship -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Foundation">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-purple">Global Foundation</span>
+              <span class="scholarship-amount-badge">50% Grant + 50% Loan</span>
+            </div>
+
+            <h3 class="scholarship-title">Aga Khan Foundation Postgraduate Scholarship</h3>
+            <div class="scholarship-provider">Offered by: Aga Khan Foundation (AKF)</div>
+            <p class="scholarship-desc">
+              Provides tuition fee funding for outstanding students from developing nations pursuing Master's and Ph.D. degrees with development focus.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Consistently excellent academic record (first division)</span></li>
+              <li><i data-lucide="check"></i> <span>Genuine financial need and admission into reputable university</span></li>
+              <li><i data-lucide="check"></i> <span>Age below 30 years prioritized</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Philanthropic Trust</span>
+            <button 
+              onclick="handleApplyNow('Aga Khan Foundation Postgraduate Scholarship', 'https://www.akdn.org/our-agencies/aga-khan-foundation', 'Aga Khan Foundation')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Scheme 5: HelpAge India Grandparent & Elder Supporter Grant -->
+        <div class="scholarship-card scholarship-card-item" data-tag="Special">
+          <div>
+            <div class="scholarship-card-header">
+              <span class="badge-tag badge-orange">Special Relief</span>
+              <span class="scholarship-amount-badge">₹15,000 to ₹35,000 / yr</span>
+            </div>
+
+            <h3 class="scholarship-title">HelpAge India Youth Education Support Scheme</h3>
+            <div class="scholarship-provider">Offered by: HelpAge India Welfare Trust</div>
+            <p class="scholarship-desc">
+              Provides education sponsorship for youth raised by elderly grandparents or living in households dependent on senior citizen pensions.
+            </p>
+
+            <ul class="criteria-list">
+              <li><i data-lucide="check"></i> <span>Dependent on elderly family member (age &ge; 65 years)</span></li>
+              <li><i data-lucide="check"></i> <span>Enrolled in Class 11th, 12th, or undergraduate study</span></li>
+              <li><i data-lucide="check"></i> <span>Covers tuition, books, and basic college expenses</span></li>
+            </ul>
+          </div>
+
+          <div class="scholarship-card-footer">
+            <span class="text-xs text-slate-400 font-medium">Non-Profit Trust</span>
+            <button 
+              onclick="handleApplyNow('HelpAge India Youth Education Support Scheme', 'https://www.helpageindia.org/', 'HelpAge India')" 
+              class="btn-primary-orange text-xs py-2 px-4"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResultsFoundState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center mt-6">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-800">No Organisational Scholarships Match Your Search</h4>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+          Try clearing your filter or searching for "Foundation", "Premji", "Mahindra", or "Rotary".
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EXPLORE OTHER CATEGORIES ================= -->
+  <section class="info-section info-section-alt">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="section-kicker">SWITCH TRACK</span>
+        <h2 class="section-title">Explore Other Scholarship Categories</h2>
+        <p class="section-subtitle mx-auto">Discover additional scholarships tailored for corporate, international, and government grants.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <a href="private.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Private</h4>
+          <span class="category-card-subtitle">Corporate & Trusts</span>
+        </a>
+        <a href="international.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">International</h4>
+          <span class="category-card-subtitle">Global Grants</span>
+        </a>
+        <a href="organisational.html" class="category-card border-2 border-schdent-purple">
+          <div class="category-icon-box" style="background:#5444ca;color:#fff;"><i data-lucide="network" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title text-schdent-purple">Organisational</h4>
+          <span class="category-card-subtitle">NGOs & Foundations</span>
+        </a>
+        <a href="aid.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Aid</h4>
+          <span class="category-card-subtitle">Need-Based Grants</span>
+        </a>
+        <a href="research.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Research</h4>
+          <span class="category-card-subtitle">Ph.D. & Fellowships</span>
+        </a>
+        <a href="official-bond.html" class="category-card">
+          <div class="category-icon-box"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+          <h4 class="category-card-title">Official Bond</h4>
+          <span class="category-card-subtitle">Govt Direct Service</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <span class="section-kicker">UPDATES</span>
+      <h2 class="text-3xl font-heading font-extrabold text-slate-900">Get Foundation Scholarship Notifications</h2>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">Non-profit and NGO application dates open throughout the year. Subscribe to never miss an opening deadline.</p>
+      
+      <form id="newsletterForm" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+        <input type="email" id="newsletterEmail" placeholder="student@university.edu" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-schdent-purple/40" />
+        <button type="submit" class="btn-primary-orange text-sm shrink-0 w-full sm:w-auto">Subscribe</button>
+      </form>
+      <div id="newsletterSuccess" class="hidden text-xs font-bold text-emerald-600">✓ You are subscribed for organisational scholarship updates.</div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="schdent-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid">
+        <div class="space-y-3">
+          <a href="index.html" class="schdent-logo">
+            <span>Schdent</span>
+            <span class="schdent-logo-dot"></span>
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Free Scholarships For Every Bright Student. Providing educational funding transparency worldwide.
+          </p>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Navigation</h5>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#participants">Participants</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#checker-section">Eligibility Portal</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">Categories</h5>
+          <ul class="footer-links-list">
+            <li><a href="private.html">Private Scholarships</a></li>
+            <li><a href="international.html">International Grants</a></li>
+            <li><a href="organisational.html">Organisational Fellowships</a></li>
+            <li><a href="aid.html">Need-Based Financial Aid</a></li>
+            <li><a href="official-bond.html">Official Bond Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="footer-col-title">NGO & Foundation Liaison</h5>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Are you a non-profit foundation looking to list verified scholarship opportunities on Schdent? Reach out to our partner network.
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-slate-400">
+            <span><i data-lucide="mail" class="w-4 h-4"></i></span>
+            <span class="text-xs font-medium text-slate-600">partners@schdent.org</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Schdent Inc. Built for Students & Educational Advancement. All rights reserved.</div>
+        <div class="flex items-center gap-4">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Foundation Protocols</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION MODAL ================= -->
+  <div id="applicationModal" class="modal-overlay">
+    <div class="modal-window">
+      <button onclick="closeApplicationModal()" class="modal-close-btn" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="section-kicker">APPLICATION SUBMISSION</span>
+      <h3 id="appModalSchemeTitle" class="text-xl font-heading font-extrabold text-slate-900 mt-1">Scholarship Application</h3>
+      <p id="appModalProvider" class="text-xs text-slate-500 mt-0.5 mb-5">Foundation Grant Partner</p>
+
+      <form id="scholarshipAppForm" onsubmit="return submitScholarshipApplication(event)" class="space-y-3.5">
+        <div class="form-group">
+          <label class="form-label" for="applicantName">Full Name *</label>
+          <input type="text" id="applicantName" required placeholder="e.g. Arpitha Gowda" class="form-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group">
+            <label class="form-label" for="applicantEmail">Email Address *</label>
+            <input type="email" id="applicantEmail" required placeholder="student@univ.edu" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="applicantPhone">Phone Number *</label>
+            <input type="tel" id="applicantPhone" required placeholder="+91 98765 43210" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantCourse">Course, Year & Institution *</label>
+          <input type="text" id="applicantCourse" required placeholder="e.g. B.Sc Agriculture, 2nd Year" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="applicantIncome">Annual Household Income (₹) *</label>
+          <input type="number" id="applicantIncome" required placeholder="200000" class="form-input" />
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="btn-primary-orange w-full">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay">
+    <div class="modal-window max-w-sm">
+      <button onclick="closeAuthModal()" class="modal-close-btn"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-center mb-5">
+        <h3 id="authTitle" class="text-xl font-heading font-extrabold text-slate-900">Welcome to Schdent</h3>
+        <p id="authSubtitle" class="text-xs text-slate-500 mt-1">Access verified foundation grant applications</p>
+      </div>
+      <form onsubmit="return handleAuthSubmit(event)" class="space-y-3">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" required placeholder="student@univ.edu" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          <input type="password" required placeholder="••••••••" class="form-input" />
+        </div>
+        <button type="submit" class="btn-primary-purple w-full mt-2">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Common Script File -->
+  <script src="script.js" defer></script>
+  <!-- Firebase Auth Module -->
+  <script type="module" src="firebase-auth.js"></script>
+</body>
+</html>
